@@ -111,7 +111,7 @@ Validation rules enforced by Husky:
 für `build-web` und den Release-Report. Vorher liefen die 350 Tests (27
 `*.test.ts(x)`-Dateien) nirgends automatisiert — weder hier noch in den
 Husky-Hooks —, die in `jest.config.js` konfigurierten Coverage-Schwellen
-(68/54/63/68) waren dadurch wirkungslos.
+(damals 68/54/63/68, seit #546 75/64/70/76) waren dadurch wirkungslos.
 
 > ⚠️ **`npx tsc --noEmit` in `code-quality` läuft ohne `|| true`.** Vor #468
 > maskierte `|| true` jeden Type-Fehler, der Schritt konnte nie fehlschlagen.
