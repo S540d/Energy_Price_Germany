@@ -40,11 +40,12 @@ module.exports = {
   // Schutz vor Regression: auf dem gemessenen Stand minus kleinem Puffer.
   // Bei Verbesserungen nachziehen (Issue project-templates#113).
   coverageThreshold: {
+    // #546 (2026-11-28): Ist 76.71 / 65.59 / 71.47 / 78.0 – Schwellen mit ~1,5 Punkten Puffer
     global: {
-      statements: 68,
-      branches: 54,
-      functions: 63,
-      lines: 68,
+      statements: 75,
+      branches: 64,
+      functions: 70,
+      lines: 76,
     },
   },
 };
