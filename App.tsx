@@ -3,7 +3,6 @@ import { StyleSheet, Text, ScrollView, useColorScheme } from 'react-native';
 import { SafeAreaView, SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreenModule from 'expo-splash-screen';
-import * as Updates from 'expo-updates';
 
 import { getCurrentDataSource, energyDataManager } from './services/energyDataManager';
 import { AboutView } from './components/AboutView';
@@ -26,8 +25,8 @@ import { useEnergyData } from './hooks/useEnergyData';
 import { useLanguageContext } from './context/LanguageContext';
 import { useSettingsContext } from './context/SettingsContext';
 import { useCountryContext } from './context/CountryContext';
-import { checkPriceAlert } from './utils/priceAlertUtils';
 import { usePriceAlertNotification } from './hooks/usePriceAlertNotification';
+import { usePriceAlertState } from './hooks/usePriceAlertState';
 import { ChartSkeleton } from './components/ui/ChartSkeleton';
 import { SplashScreen } from './components/ui/SplashScreen';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -43,7 +42,7 @@ import {
 
 SplashScreenModule.preventAutoHideAsync().catch(() => {});
 
-const APP_VERSION = '1.12.1';
+const APP_VERSION = '1.12.2';
 const TRANSPARENT = 'transparent';
 
 function AppContent() {
@@ -156,14 +155,10 @@ function AppContent() {
     [filteredEnergyData]
   );
 
-  const alertState = useMemo(
-    () =>
-      checkPriceAlert(
-        metrics?.today?.endCustomerPrice?.current ?? null,
-        priceAlertLow,
-        priceAlertHigh
-      ),
-    [metrics, priceAlertLow, priceAlertHigh]
+  const alertState = usePriceAlertState(
+    metrics?.today?.endCustomerPrice?.current ?? null,
+    priceAlertLow,
+    priceAlertHigh
   );
 
   usePriceAlertNotification(
@@ -295,23 +290,6 @@ function AppContent() {
     renewableFallback?.source === 'own'
       ? debouncedPostalCode
       : (countryConfig.fallbackPostalCodeLabel ?? '');
-
-  useEffect(() => {
-    async function checkAndApplyUpdates() {
-      if (!__DEV__) {
-        try {
-          const update = await Updates.checkForUpdateAsync();
-          if (update.isAvailable) {
-            await Updates.fetchUpdateAsync();
-            await Updates.reloadAsync();
-          }
-        } catch {
-          // Silently fail – app continues with current version
-        }
-      }
-    }
-    checkAndApplyUpdates();
-  }, []);
 
   const getDataSourceInfo = useCallback(() => {
     const source = getCurrentDataSource();
