@@ -169,7 +169,7 @@ laufen unbedingt; die übrigen Slots gehen durch einen `gate`-Job, der den
 null` für heute (Europe/Berlin) zunimmt. Fehlt die Probe-Datei: fail open
 (`run-fetch=true`). Das Gate-Kriterium ist zeitstempel-basiert, nicht
 tagesbasiert — ein reines „heute"-Kriterium blockiert sonst legitime
-Nachmittags-Updates für morgen (Details: `docs/private/INCIDENTS.md`).
+Nachmittags-Updates für morgen (Details: `private/docs/INCIDENTS.md`).
 
 **Commit-Erkennung** zählt zusätzlich die Erneuerbaren-Abdeckung (`$NEW_REN
 -gt $OLD_REN`, nicht nur Zeitstempel-Differenz) — sonst verwirft ein
@@ -467,8 +467,8 @@ expo prebuild --platform android --clean
 /android (generiert, nicht in Git)
     ↓
 Gradle bundleRelease (signiert mit lokalem Keystore)
-├─ @devsven__Energy_Price_Germany.jks
-└─ credentials.json (gitignored)
+├─ private/@devsven__Energy_Price_Germany.jks
+└─ private/credentials.json (gitignored)
     ↓
 android/app/build/outputs/bundle/release/app-release.aab
     ↓
