@@ -316,6 +316,22 @@ Refer to documentation in root directory or check GitHub issues:
 - [GitHub Issues](https://github.com/S540d/Energy_Price_Germany/issues)
 
 <!-- GLOBAL POLICY:START -->
+## Backup-Modell (Testphase seit 2026-12-17) – hier später weitermachen
+
+Synology Drive soll den Projektordner (inkl. `node_modules`) künftig **nicht** mehr
+synchronisieren. Gesichert wird nur noch, was nicht in Git liegt: unter `private/` – ein
+gitignorter Symlink auf `~/Documents/Programmierung/_private/EnergyPriceGermany/`, den Drive sichert.
+
+- **Stand:** Dieses Repo ist das **Pilotprojekt** und bereits umgestellt (PR #584). Andere Repos
+  noch nicht. Signing-Keystores liegen zentral in `_private/Keystore/`; `Projects/Keystore` ist ein
+  Symlink darauf.
+- **Weiter erst nach** dem nächsten erfolgreichen Android-Build (Keystore, `credentials.json` und
+  `aab-archive/` über `private/`). Dann: Regel in project-templates, Skript `link-private.sh`,
+  übrige Repos umstellen, zuletzt `/Programmierung/Projects` in Drive abwählen.
+- **Fallstrick:** Einen von Drive synchronisierten Ordner nie in einem Schritt durch einen
+  gleichnamigen Symlink ersetzen – Drive legt dann eine `…_Conflict`-Kopie an und holt den leeren
+  Ordner zurück. Erst verschieben, Drive-Sync abwarten, dann Symlink setzen.
+
 ## [GLOBAL POLICY]
 
 > Automatisch synchronisiert aus project-templates (Issue #7). Nicht manuell editieren –
