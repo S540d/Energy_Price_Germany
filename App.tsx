@@ -42,7 +42,7 @@ import {
 
 SplashScreenModule.preventAutoHideAsync().catch(() => {});
 
-const APP_VERSION = '1.12.2';
+const APP_VERSION = '1.12.3';
 const TRANSPARENT = 'transparent';
 
 function AppContent() {

@@ -178,7 +178,9 @@ eigenen frisch geholten Werte, weil der Zeitstempel gleich bleibt.
 
 **Zwei Fallstricke der Datenquelle:**
 - Der aWATTar-Fallback liefert per Design KEINE Erneuerbaren-Daten
-  (`interpolateAwattarData()` setzt `renewable_share: null` hart). Symptom:
+  (`interpolateAwattarData()` setzt `renewable_share: null` hart). Bereits
+  veröffentlichte Werte bleiben beim Merge erhalten (`keepKnownRenewables()` in
+  `scripts/merge-history.js`), neue kommen nicht hinzu. Symptom:
   Kachel „Erneuerbare jetzt" zeigt `--`, Preise wirken normal. Diagnose:
   `jq -r .source public/data/marketdata.json`.
 - `ren_share_forecast` kann HTTP 200 mit leeren Arrays liefern (`[]` ist in
