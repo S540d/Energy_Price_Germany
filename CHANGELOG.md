@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [1.12.3] - 2026-12-26
+
+### Changed
+- **Intern:** Dependabot-Minor/Patch-Updates (#582), Standards synchronisiert (#583), nicht versionierte Dateien liegen unter `private/` (#584).
+
 ### Fixed
 - **Bereits geladene Erneuerbaren-Werte bleiben bei einem Ausfall von Energy Charts erhalten.** Fiel die Quelle aus, überschrieb der aWATTar-Fallback die schon vorhandenen Werte mit leeren, und „Erneuerbare jetzt“ zeigte `--`, obwohl die Prognose für den Tag bereits vorlag (so am 24.12.2026 ab 13 UTC). Dasselbe gilt jetzt für die übrigen Länder, wenn nur die Erneuerbaren-Prognose fehlt.
 
