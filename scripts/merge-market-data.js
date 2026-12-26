@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 const fs = require("fs");
+const { keepKnownRenewables } = require("./merge-history");
 
 // Detect anomalies in data (large jumps, invalid values)
 // Returns { warnings: string[], critical: string[] }
@@ -232,7 +233,7 @@ try {
         );
 
         // Merge: old data + new data
-        mergedData = [...oldDataToKeep, ...finalData];
+        mergedData = [...oldDataToKeep, ...keepKnownRenewables(existingData.data, finalData)];
 
         // Sort by timestamp
         mergedData.sort((a, b) => a.start_timestamp - b.start_timestamp);
