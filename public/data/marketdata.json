@@ -3,38 +3,6 @@
   "source": "awattar",
   "data": [
     {
-      "start_timestamp": 1797974100000,
-      "end_timestamp": 1797975000000,
-      "marketprice": 178.03,
-      "renewable_share": 16.8,
-      "unit": "Eur/MWh",
-      "interpolated": false
-    },
-    {
-      "start_timestamp": 1797975000000,
-      "end_timestamp": 1797975900000,
-      "marketprice": 179.17,
-      "renewable_share": 17.3,
-      "unit": "Eur/MWh",
-      "interpolated": false
-    },
-    {
-      "start_timestamp": 1797975900000,
-      "end_timestamp": 1797976800000,
-      "marketprice": 173.99,
-      "renewable_share": 17.3,
-      "unit": "Eur/MWh",
-      "interpolated": false
-    },
-    {
-      "start_timestamp": 1797976800000,
-      "end_timestamp": 1797977700000,
-      "marketprice": 169.05,
-      "renewable_share": 18,
-      "unit": "Eur/MWh",
-      "interpolated": false
-    },
-    {
       "start_timestamp": 1797977700000,
       "end_timestamp": 1797978600000,
       "marketprice": 164.74,
@@ -6134,6 +6102,38 @@
       "start_timestamp": 1798663500000,
       "end_timestamp": 1798664400000,
       "marketprice": 125.32,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798664400000,
+      "end_timestamp": 1798665300000,
+      "marketprice": 122.68,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": false
+    },
+    {
+      "start_timestamp": 1798665300000,
+      "end_timestamp": 1798666200000,
+      "marketprice": 122.68,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798666200000,
+      "end_timestamp": 1798667100000,
+      "marketprice": 122.68,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798667100000,
+      "end_timestamp": 1798668000000,
+      "marketprice": 122.68,
       "renewable_share": null,
       "unit": "Eur/MWh",
       "interpolated": true
