@@ -3,326 +3,6 @@
   "source": "energy-charts",
   "data": [
     {
-      "start_timestamp": 1798082100000,
-      "end_timestamp": 1798083000000,
-      "marketprice": 3.01,
-      "renewable_share": 125.5,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798083000000,
-      "end_timestamp": 1798083900000,
-      "marketprice": 3.01,
-      "renewable_share": 124.8,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798083900000,
-      "end_timestamp": 1798084800000,
-      "marketprice": 3.01,
-      "renewable_share": 124.3,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798084800000,
-      "end_timestamp": 1798085700000,
-      "marketprice": 7.08,
-      "renewable_share": 122.9,
-      "unit": "Eur/MWh",
-      "interpolated": false
-    },
-    {
-      "start_timestamp": 1798085700000,
-      "end_timestamp": 1798086600000,
-      "marketprice": 7.08,
-      "renewable_share": 121.8,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798086600000,
-      "end_timestamp": 1798087500000,
-      "marketprice": 7.08,
-      "renewable_share": 120.7,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798087500000,
-      "end_timestamp": 1798088400000,
-      "marketprice": 7.08,
-      "renewable_share": 118.6,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798088400000,
-      "end_timestamp": 1798089300000,
-      "marketprice": 5.01,
-      "renewable_share": 117.5,
-      "unit": "Eur/MWh",
-      "interpolated": false
-    },
-    {
-      "start_timestamp": 1798089300000,
-      "end_timestamp": 1798090200000,
-      "marketprice": 5.01,
-      "renewable_share": 115.4,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798090200000,
-      "end_timestamp": 1798091100000,
-      "marketprice": 5.01,
-      "renewable_share": 113.6,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798091100000,
-      "end_timestamp": 1798092000000,
-      "marketprice": 5.01,
-      "renewable_share": 112.1,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798092000000,
-      "end_timestamp": 1798092900000,
-      "marketprice": 21.19,
-      "renewable_share": 109.8,
-      "unit": "Eur/MWh",
-      "interpolated": false
-    },
-    {
-      "start_timestamp": 1798092900000,
-      "end_timestamp": 1798093800000,
-      "marketprice": 21.19,
-      "renewable_share": 108.2,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798093800000,
-      "end_timestamp": 1798094700000,
-      "marketprice": 21.19,
-      "renewable_share": 106.5,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798094700000,
-      "end_timestamp": 1798095600000,
-      "marketprice": 21.19,
-      "renewable_share": 105.1,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798095600000,
-      "end_timestamp": 1798096500000,
-      "marketprice": 71.99,
-      "renewable_share": 103.1,
-      "unit": "Eur/MWh",
-      "interpolated": false
-    },
-    {
-      "start_timestamp": 1798096500000,
-      "end_timestamp": 1798097400000,
-      "marketprice": 71.99,
-      "renewable_share": 101.9,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798097400000,
-      "end_timestamp": 1798098300000,
-      "marketprice": 71.99,
-      "renewable_share": 100.3,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798098300000,
-      "end_timestamp": 1798099200000,
-      "marketprice": 71.99,
-      "renewable_share": 99.2,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798099200000,
-      "end_timestamp": 1798100100000,
-      "marketprice": 93.58,
-      "renewable_share": 99.2,
-      "unit": "Eur/MWh",
-      "interpolated": false
-    },
-    {
-      "start_timestamp": 1798100100000,
-      "end_timestamp": 1798101000000,
-      "marketprice": 93.58,
-      "renewable_share": 98.2,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798101000000,
-      "end_timestamp": 1798101900000,
-      "marketprice": 93.58,
-      "renewable_share": 97.1,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798101900000,
-      "end_timestamp": 1798102800000,
-      "marketprice": 93.58,
-      "renewable_share": 96.5,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798102800000,
-      "end_timestamp": 1798103700000,
-      "marketprice": 91.9,
-      "renewable_share": 96.5,
-      "unit": "Eur/MWh",
-      "interpolated": false
-    },
-    {
-      "start_timestamp": 1798103700000,
-      "end_timestamp": 1798104600000,
-      "marketprice": 91.9,
-      "renewable_share": 96.3,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798104600000,
-      "end_timestamp": 1798105500000,
-      "marketprice": 91.9,
-      "renewable_share": 95.9,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798105500000,
-      "end_timestamp": 1798106400000,
-      "marketprice": 91.9,
-      "renewable_share": 95.7,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798106400000,
-      "end_timestamp": 1798107300000,
-      "marketprice": 89.5,
-      "renewable_share": 95,
-      "unit": "Eur/MWh",
-      "interpolated": false
-    },
-    {
-      "start_timestamp": 1798107300000,
-      "end_timestamp": 1798108200000,
-      "marketprice": 89.5,
-      "renewable_share": 94.4,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798108200000,
-      "end_timestamp": 1798109100000,
-      "marketprice": 89.5,
-      "renewable_share": 93.9,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798109100000,
-      "end_timestamp": 1798110000000,
-      "marketprice": 89.5,
-      "renewable_share": 93.3,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798110000000,
-      "end_timestamp": 1798110900000,
-      "marketprice": 94.09,
-      "renewable_share": 92.5,
-      "unit": "Eur/MWh",
-      "interpolated": false
-    },
-    {
-      "start_timestamp": 1798110900000,
-      "end_timestamp": 1798111800000,
-      "marketprice": 94.09,
-      "renewable_share": 91.3,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798111800000,
-      "end_timestamp": 1798112700000,
-      "marketprice": 94.09,
-      "renewable_share": 90.3,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798112700000,
-      "end_timestamp": 1798113600000,
-      "marketprice": 94.09,
-      "renewable_share": 89.2,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798113600000,
-      "end_timestamp": 1798114500000,
-      "marketprice": 102.64,
-      "renewable_share": 88.2,
-      "unit": "Eur/MWh",
-      "interpolated": false
-    },
-    {
-      "start_timestamp": 1798114500000,
-      "end_timestamp": 1798115400000,
-      "marketprice": 102.64,
-      "renewable_share": 87.1,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798115400000,
-      "end_timestamp": 1798116300000,
-      "marketprice": 102.64,
-      "renewable_share": 85.9,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798116300000,
-      "end_timestamp": 1798117200000,
-      "marketprice": 102.64,
-      "renewable_share": 84.8,
-      "unit": "Eur/MWh",
-      "interpolated": true
-    },
-    {
-      "start_timestamp": 1798117200000,
-      "end_timestamp": 1798118100000,
-      "marketprice": 112.51,
-      "renewable_share": null,
-      "unit": "Eur/MWh",
-      "interpolated": false
-    },
-    {
       "start_timestamp": 1798118100000,
       "end_timestamp": 1798119000000,
       "marketprice": 112.51,
@@ -5246,7 +4926,7 @@
       "start_timestamp": 1798671600000,
       "end_timestamp": 1798672500000,
       "marketprice": 117.53,
-      "renewable_share": 74.5,
+      "renewable_share": 73.7,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5254,7 +4934,7 @@
       "start_timestamp": 1798672500000,
       "end_timestamp": 1798673400000,
       "marketprice": 106.15,
-      "renewable_share": 75.4,
+      "renewable_share": 74.3,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5262,7 +4942,7 @@
       "start_timestamp": 1798673400000,
       "end_timestamp": 1798674300000,
       "marketprice": 100.45,
-      "renewable_share": 76.1,
+      "renewable_share": 75.1,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5270,7 +4950,7 @@
       "start_timestamp": 1798674300000,
       "end_timestamp": 1798675200000,
       "marketprice": 87.91,
-      "renewable_share": 77.1,
+      "renewable_share": 76,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5278,7 +4958,7 @@
       "start_timestamp": 1798675200000,
       "end_timestamp": 1798676100000,
       "marketprice": 102.02,
-      "renewable_share": 78.4,
+      "renewable_share": 76.7,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5286,7 +4966,7 @@
       "start_timestamp": 1798676100000,
       "end_timestamp": 1798677000000,
       "marketprice": 89.63,
-      "renewable_share": 79.2,
+      "renewable_share": 77.3,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5294,7 +4974,7 @@
       "start_timestamp": 1798677000000,
       "end_timestamp": 1798677900000,
       "marketprice": 85,
-      "renewable_share": 80.1,
+      "renewable_share": 78.8,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5302,7 +4982,7 @@
       "start_timestamp": 1798677900000,
       "end_timestamp": 1798678800000,
       "marketprice": 78.89,
-      "renewable_share": 80.7,
+      "renewable_share": 79.9,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5310,7 +4990,7 @@
       "start_timestamp": 1798678800000,
       "end_timestamp": 1798679700000,
       "marketprice": 88.7,
-      "renewable_share": 81.5,
+      "renewable_share": 80.7,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5318,7 +4998,7 @@
       "start_timestamp": 1798679700000,
       "end_timestamp": 1798680600000,
       "marketprice": 82.64,
-      "renewable_share": 82.3,
+      "renewable_share": 80.7,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5326,7 +5006,7 @@
       "start_timestamp": 1798680600000,
       "end_timestamp": 1798681500000,
       "marketprice": 76.09,
-      "renewable_share": 82.9,
+      "renewable_share": 80.3,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5334,7 +5014,7 @@
       "start_timestamp": 1798681500000,
       "end_timestamp": 1798682400000,
       "marketprice": 68.98,
-      "renewable_share": 83.7,
+      "renewable_share": 80.6,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5342,7 +5022,7 @@
       "start_timestamp": 1798682400000,
       "end_timestamp": 1798683300000,
       "marketprice": 77.22,
-      "renewable_share": 84,
+      "renewable_share": 81,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5350,7 +5030,7 @@
       "start_timestamp": 1798683300000,
       "end_timestamp": 1798684200000,
       "marketprice": 75.44,
-      "renewable_share": 84.4,
+      "renewable_share": 81.5,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5358,7 +5038,7 @@
       "start_timestamp": 1798684200000,
       "end_timestamp": 1798685100000,
       "marketprice": 73.27,
-      "renewable_share": 84.8,
+      "renewable_share": 82,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5366,7 +5046,7 @@
       "start_timestamp": 1798685100000,
       "end_timestamp": 1798686000000,
       "marketprice": 72.55,
-      "renewable_share": 85.4,
+      "renewable_share": 82.9,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5374,7 +5054,7 @@
       "start_timestamp": 1798686000000,
       "end_timestamp": 1798686900000,
       "marketprice": 74.58,
-      "renewable_share": 85.2,
+      "renewable_share": 82.7,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5382,7 +5062,7 @@
       "start_timestamp": 1798686900000,
       "end_timestamp": 1798687800000,
       "marketprice": 73.53,
-      "renewable_share": 85.8,
+      "renewable_share": 83.8,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5390,7 +5070,7 @@
       "start_timestamp": 1798687800000,
       "end_timestamp": 1798688700000,
       "marketprice": 72.72,
-      "renewable_share": 86,
+      "renewable_share": 84.6,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5398,7 +5078,7 @@
       "start_timestamp": 1798688700000,
       "end_timestamp": 1798689600000,
       "marketprice": 74.19,
-      "renewable_share": 85.9,
+      "renewable_share": 84.9,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5406,7 +5086,7 @@
       "start_timestamp": 1798689600000,
       "end_timestamp": 1798690500000,
       "marketprice": 73.17,
-      "renewable_share": 85.5,
+      "renewable_share": 84.3,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5414,7 +5094,7 @@
       "start_timestamp": 1798690500000,
       "end_timestamp": 1798691400000,
       "marketprice": 76,
-      "renewable_share": 85.2,
+      "renewable_share": 84.5,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5422,7 +5102,7 @@
       "start_timestamp": 1798691400000,
       "end_timestamp": 1798692300000,
       "marketprice": 74.27,
-      "renewable_share": 84.7,
+      "renewable_share": 83.8,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5430,7 +5110,7 @@
       "start_timestamp": 1798692300000,
       "end_timestamp": 1798693200000,
       "marketprice": 79.7,
-      "renewable_share": 84.1,
+      "renewable_share": 83,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5438,7 +5118,7 @@
       "start_timestamp": 1798693200000,
       "end_timestamp": 1798694100000,
       "marketprice": 76.25,
-      "renewable_share": 83.7,
+      "renewable_share": 83.1,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5446,7 +5126,7 @@
       "start_timestamp": 1798694100000,
       "end_timestamp": 1798695000000,
       "marketprice": 81.63,
-      "renewable_share": 82.3,
+      "renewable_share": 81.9,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5454,7 +5134,7 @@
       "start_timestamp": 1798695000000,
       "end_timestamp": 1798695900000,
       "marketprice": 82.65,
-      "renewable_share": 81,
+      "renewable_share": 80.7,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5470,7 +5150,7 @@
       "start_timestamp": 1798696800000,
       "end_timestamp": 1798697700000,
       "marketprice": 82.05,
-      "renewable_share": 78,
+      "renewable_share": 79.4,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5478,7 +5158,7 @@
       "start_timestamp": 1798697700000,
       "end_timestamp": 1798698600000,
       "marketprice": 85.37,
-      "renewable_share": 76.3,
+      "renewable_share": 77.7,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5486,7 +5166,7 @@
       "start_timestamp": 1798698600000,
       "end_timestamp": 1798699500000,
       "marketprice": 97.11,
-      "renewable_share": 75,
+      "renewable_share": 77.8,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5494,7 +5174,7 @@
       "start_timestamp": 1798699500000,
       "end_timestamp": 1798700400000,
       "marketprice": 100.95,
-      "renewable_share": 74.2,
+      "renewable_share": 77.5,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5502,7 +5182,7 @@
       "start_timestamp": 1798700400000,
       "end_timestamp": 1798701300000,
       "marketprice": 100.57,
-      "renewable_share": 74,
+      "renewable_share": 77.2,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5510,7 +5190,7 @@
       "start_timestamp": 1798701300000,
       "end_timestamp": 1798702200000,
       "marketprice": 100.18,
-      "renewable_share": 73.7,
+      "renewable_share": 76.6,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5518,7 +5198,7 @@
       "start_timestamp": 1798702200000,
       "end_timestamp": 1798703100000,
       "marketprice": 98.77,
-      "renewable_share": 73.7,
+      "renewable_share": 77.2,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5526,7 +5206,7 @@
       "start_timestamp": 1798703100000,
       "end_timestamp": 1798704000000,
       "marketprice": 101.38,
-      "renewable_share": 74.5,
+      "renewable_share": 78,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5534,7 +5214,7 @@
       "start_timestamp": 1798704000000,
       "end_timestamp": 1798704900000,
       "marketprice": 103.01,
-      "renewable_share": 75.1,
+      "renewable_share": 78,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5542,7 +5222,7 @@
       "start_timestamp": 1798704900000,
       "end_timestamp": 1798705800000,
       "marketprice": 102.14,
-      "renewable_share": 76.1,
+      "renewable_share": 78.6,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5550,7 +5230,7 @@
       "start_timestamp": 1798705800000,
       "end_timestamp": 1798706700000,
       "marketprice": 104.95,
-      "renewable_share": 77.1,
+      "renewable_share": 78.5,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5558,7 +5238,7 @@
       "start_timestamp": 1798706700000,
       "end_timestamp": 1798707600000,
       "marketprice": 104.42,
-      "renewable_share": 77.8,
+      "renewable_share": 79,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5566,7 +5246,7 @@
       "start_timestamp": 1798707600000,
       "end_timestamp": 1798708500000,
       "marketprice": 100,
-      "renewable_share": 79.2,
+      "renewable_share": 80.9,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5574,7 +5254,7 @@
       "start_timestamp": 1798708500000,
       "end_timestamp": 1798709400000,
       "marketprice": 101.05,
-      "renewable_share": 80,
+      "renewable_share": 82.4,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5582,7 +5262,7 @@
       "start_timestamp": 1798709400000,
       "end_timestamp": 1798710300000,
       "marketprice": 99.78,
-      "renewable_share": 80.7,
+      "renewable_share": 82.6,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5590,7 +5270,7 @@
       "start_timestamp": 1798710300000,
       "end_timestamp": 1798711200000,
       "marketprice": 90.19,
-      "renewable_share": 81.5,
+      "renewable_share": 83.1,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5598,7 +5278,7 @@
       "start_timestamp": 1798711200000,
       "end_timestamp": 1798712100000,
       "marketprice": 94.88,
-      "renewable_share": 82.2,
+      "renewable_share": 82.9,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5614,7 +5294,7 @@
       "start_timestamp": 1798713000000,
       "end_timestamp": 1798713900000,
       "marketprice": 82.66,
-      "renewable_share": 84.2,
+      "renewable_share": 83.6,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5622,7 +5302,7 @@
       "start_timestamp": 1798713900000,
       "end_timestamp": 1798714800000,
       "marketprice": 82.66,
-      "renewable_share": 85.5,
+      "renewable_share": 84.4,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5630,7 +5310,7 @@
       "start_timestamp": 1798714800000,
       "end_timestamp": 1798715700000,
       "marketprice": 86.94,
-      "renewable_share": 86.6,
+      "renewable_share": 85.4,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5638,7 +5318,7 @@
       "start_timestamp": 1798715700000,
       "end_timestamp": 1798716600000,
       "marketprice": 83,
-      "renewable_share": 87.8,
+      "renewable_share": 86.3,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5646,7 +5326,7 @@
       "start_timestamp": 1798716600000,
       "end_timestamp": 1798717500000,
       "marketprice": 82.65,
-      "renewable_share": 88.8,
+      "renewable_share": 87.1,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5654,7 +5334,7 @@
       "start_timestamp": 1798717500000,
       "end_timestamp": 1798718400000,
       "marketprice": 85.83,
-      "renewable_share": 89.9,
+      "renewable_share": 87.9,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5662,7 +5342,7 @@
       "start_timestamp": 1798718400000,
       "end_timestamp": 1798719300000,
       "marketprice": 82.65,
-      "renewable_share": 90.8,
+      "renewable_share": 88.8,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5670,7 +5350,7 @@
       "start_timestamp": 1798719300000,
       "end_timestamp": 1798720200000,
       "marketprice": 82.64,
-      "renewable_share": 91.2,
+      "renewable_share": 89.5,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5678,7 +5358,7 @@
       "start_timestamp": 1798720200000,
       "end_timestamp": 1798721100000,
       "marketprice": 78.86,
-      "renewable_share": 91.1,
+      "renewable_share": 89.6,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5686,7 +5366,7 @@
       "start_timestamp": 1798721100000,
       "end_timestamp": 1798722000000,
       "marketprice": 70.11,
-      "renewable_share": 91.3,
+      "renewable_share": 90.1,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5694,7 +5374,7 @@
       "start_timestamp": 1798722000000,
       "end_timestamp": 1798722900000,
       "marketprice": 71.73,
-      "renewable_share": 90.8,
+      "renewable_share": 89.8,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5702,7 +5382,7 @@
       "start_timestamp": 1798722900000,
       "end_timestamp": 1798723800000,
       "marketprice": 69.3,
-      "renewable_share": 90.7,
+      "renewable_share": 89.9,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5710,7 +5390,7 @@
       "start_timestamp": 1798723800000,
       "end_timestamp": 1798724700000,
       "marketprice": 70.75,
-      "renewable_share": 90.2,
+      "renewable_share": 89.7,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5718,7 +5398,7 @@
       "start_timestamp": 1798724700000,
       "end_timestamp": 1798725600000,
       "marketprice": 72.54,
-      "renewable_share": 89.2,
+      "renewable_share": 88.9,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5734,7 +5414,7 @@
       "start_timestamp": 1798726500000,
       "end_timestamp": 1798727400000,
       "marketprice": 86.22,
-      "renewable_share": 86.9,
+      "renewable_share": 86.8,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5742,7 +5422,7 @@
       "start_timestamp": 1798727400000,
       "end_timestamp": 1798728300000,
       "marketprice": 88.45,
-      "renewable_share": 85.9,
+      "renewable_share": 86.2,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5750,7 +5430,7 @@
       "start_timestamp": 1798728300000,
       "end_timestamp": 1798729200000,
       "marketprice": 91.51,
-      "renewable_share": 84.7,
+      "renewable_share": 85.4,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5758,7 +5438,7 @@
       "start_timestamp": 1798729200000,
       "end_timestamp": 1798730100000,
       "marketprice": 92.11,
-      "renewable_share": 83.6,
+      "renewable_share": 84.6,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5766,7 +5446,7 @@
       "start_timestamp": 1798730100000,
       "end_timestamp": 1798731000000,
       "marketprice": 96.64,
-      "renewable_share": 83.4,
+      "renewable_share": 84.5,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5774,7 +5454,7 @@
       "start_timestamp": 1798731000000,
       "end_timestamp": 1798731900000,
       "marketprice": 98.93,
-      "renewable_share": 83.2,
+      "renewable_share": 84.7,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5782,7 +5462,7 @@
       "start_timestamp": 1798731900000,
       "end_timestamp": 1798732800000,
       "marketprice": 94.77,
-      "renewable_share": 83,
+      "renewable_share": 84.3,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5790,7 +5470,7 @@
       "start_timestamp": 1798732800000,
       "end_timestamp": 1798733700000,
       "marketprice": 96.09,
-      "renewable_share": 82.7,
+      "renewable_share": 84.2,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5798,7 +5478,7 @@
       "start_timestamp": 1798733700000,
       "end_timestamp": 1798734600000,
       "marketprice": 98.37,
-      "renewable_share": 82.5,
+      "renewable_share": 83.9,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5806,7 +5486,7 @@
       "start_timestamp": 1798734600000,
       "end_timestamp": 1798735500000,
       "marketprice": 93.55,
-      "renewable_share": 82.4,
+      "renewable_share": 83.7,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5814,7 +5494,7 @@
       "start_timestamp": 1798735500000,
       "end_timestamp": 1798736400000,
       "marketprice": 103.77,
-      "renewable_share": 82.5,
+      "renewable_share": 83.7,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5822,7 +5502,7 @@
       "start_timestamp": 1798736400000,
       "end_timestamp": 1798737300000,
       "marketprice": 98.42,
-      "renewable_share": 82.5,
+      "renewable_share": 83.6,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5830,7 +5510,7 @@
       "start_timestamp": 1798737300000,
       "end_timestamp": 1798738200000,
       "marketprice": 96.26,
-      "renewable_share": 83.4,
+      "renewable_share": 84.2,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5838,7 +5518,7 @@
       "start_timestamp": 1798738200000,
       "end_timestamp": 1798739100000,
       "marketprice": 102.95,
-      "renewable_share": 84,
+      "renewable_share": 84.6,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5846,7 +5526,7 @@
       "start_timestamp": 1798739100000,
       "end_timestamp": 1798740000000,
       "marketprice": 105.72,
-      "renewable_share": 85.1,
+      "renewable_share": 85.4,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5854,7 +5534,7 @@
       "start_timestamp": 1798740000000,
       "end_timestamp": 1798740900000,
       "marketprice": 104.55,
-      "renewable_share": 86.1,
+      "renewable_share": 84.6,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5862,7 +5542,7 @@
       "start_timestamp": 1798740900000,
       "end_timestamp": 1798741800000,
       "marketprice": 102.13,
-      "renewable_share": 86.9,
+      "renewable_share": 85.4,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5870,7 +5550,7 @@
       "start_timestamp": 1798741800000,
       "end_timestamp": 1798742700000,
       "marketprice": 97.44,
-      "renewable_share": 88.1,
+      "renewable_share": 86.5,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5878,7 +5558,7 @@
       "start_timestamp": 1798742700000,
       "end_timestamp": 1798743600000,
       "marketprice": 82.65,
-      "renewable_share": 89,
+      "renewable_share": 87.4,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5886,7 +5566,7 @@
       "start_timestamp": 1798743600000,
       "end_timestamp": 1798744500000,
       "marketprice": 89.62,
-      "renewable_share": 90.8,
+      "renewable_share": 89,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5894,7 +5574,7 @@
       "start_timestamp": 1798744500000,
       "end_timestamp": 1798745400000,
       "marketprice": 82.65,
-      "renewable_share": 92.3,
+      "renewable_share": 90.4,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5902,7 +5582,7 @@
       "start_timestamp": 1798745400000,
       "end_timestamp": 1798746300000,
       "marketprice": 80.33,
-      "renewable_share": 93.7,
+      "renewable_share": 91.8,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5910,7 +5590,7 @@
       "start_timestamp": 1798746300000,
       "end_timestamp": 1798747200000,
       "marketprice": 77.16,
-      "renewable_share": 95.3,
+      "renewable_share": 93.3,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5918,7 +5598,7 @@
       "start_timestamp": 1798747200000,
       "end_timestamp": 1798748100000,
       "marketprice": 74,
-      "renewable_share": 97.2,
+      "renewable_share": 95.1,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5926,7 +5606,7 @@
       "start_timestamp": 1798748100000,
       "end_timestamp": 1798749000000,
       "marketprice": 66.93,
-      "renewable_share": 98.5,
+      "renewable_share": 96.4,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5934,7 +5614,7 @@
       "start_timestamp": 1798749000000,
       "end_timestamp": 1798749900000,
       "marketprice": 61.74,
-      "renewable_share": 100.3,
+      "renewable_share": 98.2,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5942,7 +5622,7 @@
       "start_timestamp": 1798749900000,
       "end_timestamp": 1798750800000,
       "marketprice": 50.37,
-      "renewable_share": 101.7,
+      "renewable_share": 99.5,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5950,7 +5630,7 @@
       "start_timestamp": 1798750800000,
       "end_timestamp": 1798751700000,
       "marketprice": 73.15,
-      "renewable_share": 101.4,
+      "renewable_share": 99.2,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5958,7 +5638,7 @@
       "start_timestamp": 1798751700000,
       "end_timestamp": 1798752600000,
       "marketprice": 65.9,
-      "renewable_share": 102.4,
+      "renewable_share": 100.3,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5966,7 +5646,7 @@
       "start_timestamp": 1798752600000,
       "end_timestamp": 1798753500000,
       "marketprice": 64.08,
-      "renewable_share": 104.6,
+      "renewable_share": 102.4,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5974,7 +5654,7 @@
       "start_timestamp": 1798753500000,
       "end_timestamp": 1798754400000,
       "marketprice": 61.88,
-      "renewable_share": 105.9,
+      "renewable_share": 103.7,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5982,7 +5662,7 @@
       "start_timestamp": 1798754400000,
       "end_timestamp": 1798755300000,
       "marketprice": 60.9,
-      "renewable_share": 108.2,
+      "renewable_share": 106,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5990,7 +5670,7 @@
       "start_timestamp": 1798755300000,
       "end_timestamp": 1798756200000,
       "marketprice": 46.94,
-      "renewable_share": 108.9,
+      "renewable_share": 106.7,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -5998,7 +5678,7 @@
       "start_timestamp": 1798756200000,
       "end_timestamp": 1798757100000,
       "marketprice": 40,
-      "renewable_share": 110.1,
+      "renewable_share": 107.9,
       "unit": "Eur/MWh",
       "interpolated": false
     },
@@ -6006,9 +5686,457 @@
       "start_timestamp": 1798757100000,
       "end_timestamp": 1798758000000,
       "marketprice": 33.71,
-      "renewable_share": 111.2,
+      "renewable_share": 109.1,
       "unit": "Eur/MWh",
       "interpolated": false
+    },
+    {
+      "start_timestamp": 1798758000000,
+      "end_timestamp": 1798758900000,
+      "marketprice": 10.67,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": false
+    },
+    {
+      "start_timestamp": 1798758900000,
+      "end_timestamp": 1798759800000,
+      "marketprice": 10.67,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798759800000,
+      "end_timestamp": 1798760700000,
+      "marketprice": 10.67,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798760700000,
+      "end_timestamp": 1798761600000,
+      "marketprice": 10.67,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798761600000,
+      "end_timestamp": 1798762500000,
+      "marketprice": 5.8,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": false
+    },
+    {
+      "start_timestamp": 1798762500000,
+      "end_timestamp": 1798763400000,
+      "marketprice": 5.8,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798763400000,
+      "end_timestamp": 1798764300000,
+      "marketprice": 5.8,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798764300000,
+      "end_timestamp": 1798765200000,
+      "marketprice": 5.8,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798765200000,
+      "end_timestamp": 1798766100000,
+      "marketprice": 4.92,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": false
+    },
+    {
+      "start_timestamp": 1798766100000,
+      "end_timestamp": 1798767000000,
+      "marketprice": 4.92,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798767000000,
+      "end_timestamp": 1798767900000,
+      "marketprice": 4.92,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798767900000,
+      "end_timestamp": 1798768800000,
+      "marketprice": 4.92,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798768800000,
+      "end_timestamp": 1798769700000,
+      "marketprice": 4.96,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": false
+    },
+    {
+      "start_timestamp": 1798769700000,
+      "end_timestamp": 1798770600000,
+      "marketprice": 4.96,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798770600000,
+      "end_timestamp": 1798771500000,
+      "marketprice": 4.96,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798771500000,
+      "end_timestamp": 1798772400000,
+      "marketprice": 4.96,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798772400000,
+      "end_timestamp": 1798773300000,
+      "marketprice": 1.51,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": false
+    },
+    {
+      "start_timestamp": 1798773300000,
+      "end_timestamp": 1798774200000,
+      "marketprice": 1.51,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798774200000,
+      "end_timestamp": 1798775100000,
+      "marketprice": 1.51,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798775100000,
+      "end_timestamp": 1798776000000,
+      "marketprice": 1.51,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798776000000,
+      "end_timestamp": 1798776900000,
+      "marketprice": 2.61,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": false
+    },
+    {
+      "start_timestamp": 1798776900000,
+      "end_timestamp": 1798777800000,
+      "marketprice": 2.61,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798777800000,
+      "end_timestamp": 1798778700000,
+      "marketprice": 2.61,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798778700000,
+      "end_timestamp": 1798779600000,
+      "marketprice": 2.61,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798779600000,
+      "end_timestamp": 1798780500000,
+      "marketprice": 1.01,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": false
+    },
+    {
+      "start_timestamp": 1798780500000,
+      "end_timestamp": 1798781400000,
+      "marketprice": 1.01,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798781400000,
+      "end_timestamp": 1798782300000,
+      "marketprice": 1.01,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798782300000,
+      "end_timestamp": 1798783200000,
+      "marketprice": 1.01,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798783200000,
+      "end_timestamp": 1798784100000,
+      "marketprice": 1.77,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": false
+    },
+    {
+      "start_timestamp": 1798784100000,
+      "end_timestamp": 1798785000000,
+      "marketprice": 1.77,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798785000000,
+      "end_timestamp": 1798785900000,
+      "marketprice": 1.77,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798785900000,
+      "end_timestamp": 1798786800000,
+      "marketprice": 1.77,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798786800000,
+      "end_timestamp": 1798787700000,
+      "marketprice": 3.03,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": false
+    },
+    {
+      "start_timestamp": 1798787700000,
+      "end_timestamp": 1798788600000,
+      "marketprice": 3.03,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798788600000,
+      "end_timestamp": 1798789500000,
+      "marketprice": 3.03,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798789500000,
+      "end_timestamp": 1798790400000,
+      "marketprice": 3.03,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798790400000,
+      "end_timestamp": 1798791300000,
+      "marketprice": 1.01,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": false
+    },
+    {
+      "start_timestamp": 1798791300000,
+      "end_timestamp": 1798792200000,
+      "marketprice": 1.01,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798792200000,
+      "end_timestamp": 1798793100000,
+      "marketprice": 1.01,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798793100000,
+      "end_timestamp": 1798794000000,
+      "marketprice": 1.01,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798794000000,
+      "end_timestamp": 1798794900000,
+      "marketprice": 1,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": false
+    },
+    {
+      "start_timestamp": 1798794900000,
+      "end_timestamp": 1798795800000,
+      "marketprice": 1,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798795800000,
+      "end_timestamp": 1798796700000,
+      "marketprice": 1,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798796700000,
+      "end_timestamp": 1798797600000,
+      "marketprice": 1,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798797600000,
+      "end_timestamp": 1798798500000,
+      "marketprice": 1.01,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": false
+    },
+    {
+      "start_timestamp": 1798798500000,
+      "end_timestamp": 1798799400000,
+      "marketprice": 1.01,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798799400000,
+      "end_timestamp": 1798800300000,
+      "marketprice": 1.01,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798800300000,
+      "end_timestamp": 1798801200000,
+      "marketprice": 1.01,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798801200000,
+      "end_timestamp": 1798802100000,
+      "marketprice": 1.75,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": false
+    },
+    {
+      "start_timestamp": 1798802100000,
+      "end_timestamp": 1798803000000,
+      "marketprice": 1.75,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798803000000,
+      "end_timestamp": 1798803900000,
+      "marketprice": 1.75,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798803900000,
+      "end_timestamp": 1798804800000,
+      "marketprice": 1.75,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798804800000,
+      "end_timestamp": 1798805700000,
+      "marketprice": 26.22,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": false
+    },
+    {
+      "start_timestamp": 1798805700000,
+      "end_timestamp": 1798806600000,
+      "marketprice": 26.22,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798806600000,
+      "end_timestamp": 1798807500000,
+      "marketprice": 26.22,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
+    },
+    {
+      "start_timestamp": 1798807500000,
+      "end_timestamp": 1798808400000,
+      "marketprice": 26.22,
+      "renewable_share": null,
+      "unit": "Eur/MWh",
+      "interpolated": true
     }
   ]
 }
