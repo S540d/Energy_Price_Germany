@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2027-01-01T12:14:36.280Z",
+  "generatedAt": "2027-01-01T20:55:23.906Z",
   "berlinDay": "2027-01-01",
   "countries": {
     "de": {
       "available": true,
       "source": "energy-charts",
-      "points": 751,
+      "points": 777,
       "renewablePointsToday": 96,
-      "coverageFrom": "2026-12-25T03:15:00.000Z",
-      "coverageUntil": "2027-01-01T22:45:00.000Z",
-      "coverageAgeHours": -10.5
+      "coverageFrom": "2026-12-25T20:45:00.000Z",
+      "coverageUntil": "2027-01-02T22:45:00.000Z",
+      "coverageAgeHours": -25.8
     },
     "nl": {
       "available": true,
@@ -18,7 +18,7 @@
       "renewablePointsToday": 0,
       "coverageFrom": "2026-12-21T19:15:00.000Z",
       "coverageUntil": "2026-12-29T22:45:00.000Z",
-      "coverageAgeHours": 61.5
+      "coverageAgeHours": 70.2
     },
     "at": {
       "available": true,
@@ -27,7 +27,7 @@
       "renewablePointsToday": 96,
       "coverageFrom": "2026-12-24T03:45:00.000Z",
       "coverageUntil": "2027-01-01T22:45:00.000Z",
-      "coverageAgeHours": -10.5
+      "coverageAgeHours": -1.8
     },
     "ch": {
       "available": true,
@@ -36,7 +36,7 @@
       "renewablePointsToday": 0,
       "coverageFrom": "2026-12-21T19:15:00.000Z",
       "coverageUntil": "2026-12-29T22:00:00.000Z",
-      "coverageAgeHours": 62.2
+      "coverageAgeHours": 70.9
     },
     "fr": {
       "available": true,
@@ -45,7 +45,7 @@
       "renewablePointsToday": 0,
       "coverageFrom": "2026-12-24T13:15:00.000Z",
       "coverageUntil": "2026-12-31T22:45:00.000Z",
-      "coverageAgeHours": 13.5
+      "coverageAgeHours": 22.2
     },
     "be": {
       "available": true,
@@ -54,7 +54,7 @@
       "renewablePointsToday": 24,
       "coverageFrom": "2026-12-26T23:00:00.000Z",
       "coverageUntil": "2027-01-01T22:45:00.000Z",
-      "coverageAgeHours": -10.5
+      "coverageAgeHours": -1.8
     },
     "dk": {
       "available": true,
@@ -63,7 +63,7 @@
       "renewablePointsToday": 0,
       "coverageFrom": "2026-12-26T23:00:00.000Z",
       "coverageUntil": "2027-01-01T22:45:00.000Z",
-      "coverageAgeHours": -10.5
+      "coverageAgeHours": -1.8
     }
   }
 }
