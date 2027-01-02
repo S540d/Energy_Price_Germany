@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [1.13.0] - 2027-01-02
+
+### Added
+- **Verlauf: zu einem bestimmten Tag springen.** „Tag“ ersetzt „24h“ und zeigt einen ganzen Kalendertag. Mit ‹ und › geht es zum vorigen oder nächsten Tag mit Daten, ein Tipp auf das Datum öffnet einen Monatskalender. Die Statistik vergleicht mit dem Vortag. Tage, die älter als 90 Tage sind, erscheinen in Stundenwerten.
+- **Intern:** `scripts/cleanup-history.js` schreibt je Land `history/days.json`, die Liste der Tage mit Daten für den Kalender.
+
+### Fixed
+- **Verlauf: Diagramme ragen nicht mehr über den rechten Rand.** Bisher waren die letzten Stunden abgeschnitten.
+
 ## [1.12.3] - 2026-12-26
 
 ### Changed

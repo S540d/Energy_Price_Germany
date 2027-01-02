@@ -13,7 +13,11 @@ import { StatusBar } from 'expo-status-bar';
 import { useLanguageContext } from '../context/LanguageContext';
 import { getThemeColors } from '../utils/theme';
 import { useSettingsContext } from '../context/SettingsContext';
-import { historicalDataStoreForCountry } from '../services/historicalDataStore';
+import {
+  dayStringFromTimestamp,
+  historicalDataStoreForCountry,
+} from '../services/historicalDataStore';
+import { addDays } from '../utils/calendarDays';
 import { aggregateEnergyData } from '../utils/dataAggregation';
 import {
   computeHistoricalStats,
@@ -22,19 +26,20 @@ import {
   type SeriesComparison,
 } from '../utils/historicalStats';
 import type { EnergyData } from '../utils/metrics';
-import type { CountryCode } from '../utils/countries';
+import { COUNTRIES, type CountryCode } from '../utils/countries';
+import { DayPicker } from './DayPicker';
 import { PriceBarChart } from './charts/PriceBarChart';
 import { RenewableBarChart } from './charts/RenewableBarChart';
 
-type TimeRange = '24h' | '48h' | '7d' | '30d';
+type TimeRange = 'day' | '48h' | '7d' | '30d';
 
+const SCREEN_PADDING = 16;
 const ACTIVE_RANGE_TEXT_COLOR = '#fff';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
 
-const RANGE_WINDOW_MS: Record<TimeRange, number> = {
-  '24h': DAY_MS,
+const RANGE_WINDOW_MS: Record<Exclude<TimeRange, 'day'>, number> = {
   '48h': 2 * DAY_MS,
   '7d': 7 * DAY_MS,
   '30d': 30 * DAY_MS,
@@ -42,7 +47,7 @@ const RANGE_WINDOW_MS: Record<TimeRange, number> = {
 
 // Aggregations-Bucket je Zeitbereich (0 = volle 15-min-Auflösung)
 const RANGE_BUCKET_MS: Record<TimeRange, number> = {
-  '24h': 0,
+  day: 0,
   '48h': HOUR_MS,
   '7d': HOUR_MS,
   '30d': DAY_MS,
@@ -75,19 +80,59 @@ export function HistoricalDataView({
   const systemTheme = useColorScheme();
   const colors = useMemo(() => getThemeColors(theme, systemTheme || 'light'), [theme, systemTheme]);
 
-  const [timeRange, setTimeRange] = useState<TimeRange>('24h');
+  const [timeRange, setTimeRange] = useState<TimeRange>('day');
+  /** Gewählter Kalendertag; null = heute. */
+  const [pickedDay, setPickedDay] = useState<string | null>(null);
+  const [availableDays, setAvailableDays] = useState<string[]>([]);
   const [rangeData, setRangeData] = useState<EnergyData[]>([]);
   const [previousData, setPreviousData] = useState<EnergyData[]>([]);
   const [loading, setLoading] = useState(false);
+
+  const { timezone } = COUNTRIES[country];
+  const today = dayStringFromTimestamp(Date.now(), timezone);
+  const day = pickedDay ?? today;
+
+  // Beim Öffnen und bei Länderwechsel wieder mit heute beginnen
+  useEffect(() => {
+    if (!visible) return;
+    let cancelled = false;
+    setPickedDay(null);
+    setAvailableDays([]);
+    historicalDataStoreForCountry(country)
+      .listDays()
+      .then(days => {
+        if (!cancelled) setAvailableDays(days);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [visible, country]);
 
   useEffect(() => {
     if (!visible) return;
     let cancelled = false;
 
-    async function load() {
+    async function loadDay() {
+      setLoading(true);
+      const store = historicalDataStoreForCountry(country);
+      const withLive = (stored: EnergyData[], date: string) => {
+        const live = liveData.filter(d => dayStringFromTimestamp(d.timestamp, timezone) === date);
+        return mergeByTimestamp(stored, live);
+      };
+      // Nacheinander: beide Tage teilen sich eine Server-Datei
+      const current = withLive(await store.getDay(day), day);
+      const dayBefore = addDays(day, -1);
+      const previous = withLive(await store.getDay(dayBefore), dayBefore);
+      if (cancelled) return;
+      setRangeData(current);
+      setPreviousData(previous);
+      setLoading(false);
+    }
+
+    async function loadRange(range: Exclude<TimeRange, 'day'>) {
       setLoading(true);
       const now = Date.now();
-      const window = RANGE_WINDOW_MS[timeRange];
+      const window = RANGE_WINDOW_MS[range];
       const from = now - window;
       const prevFrom = from - window;
 
@@ -96,7 +141,7 @@ export function HistoricalDataView({
       // 30d nutzt die vorab-aggregierte stündliche Server-Variante für neu
       // nachgeladene Tage, da dieser Bereich ohnehin auf Tages-Buckets
       // aggregiert dargestellt wird (#334) – spart Downloadvolumen.
-      const resolution = timeRange === '30d' ? 'hourly' : 'raw';
+      const resolution = range === '30d' ? 'hourly' : 'raw';
       const store = historicalDataStoreForCountry(country);
       const [historical, previousHistorical] = await Promise.all([
         store.getRange(from, now, true, resolution),
@@ -105,14 +150,7 @@ export function HistoricalDataView({
       if (cancelled) return;
 
       // Cache + Live mergen (Live gewinnt per Timestamp), nur ab "from".
-      const map = new Map<number, EnergyData>();
-      for (const d of historical) map.set(d.timestamp, d);
-      for (const d of liveData) {
-        if (d.timestamp >= from) map.set(d.timestamp, d);
-      }
-      const merged = Array.from(map.values())
-        .filter(d => d.timestamp >= from)
-        .sort((a, b) => a.timestamp - b.timestamp);
+      const merged = mergeByTimestamp(historical, liveData).filter(d => d.timestamp >= from);
 
       // Vorperiode: [prevFrom, from) – Grenze "from" gehört zur aktuellen Periode
       const previous = previousHistorical
@@ -124,11 +162,12 @@ export function HistoricalDataView({
       setLoading(false);
     }
 
-    load();
+    if (timeRange === 'day') loadDay();
+    else loadRange(timeRange);
     return () => {
       cancelled = true;
     };
-  }, [visible, timeRange, liveData, country]);
+  }, [visible, timeRange, day, liveData, country, timezone]);
 
   const displayData = useMemo(() => {
     const bucket = RANGE_BUCKET_MS[timeRange];
@@ -159,11 +198,13 @@ export function HistoricalDataView({
     average: t.average,
   };
 
+  const comparisonTitle = timeRange === 'day' ? t.historyStatVsPrevDay : t.historyStatVsPrev;
+
   if (!visible) return null;
 
-  const ranges: TimeRange[] = ['24h', '48h', '7d', '30d'];
+  const ranges: TimeRange[] = ['day', '48h', '7d', '30d'];
   const rangeLabel: Record<TimeRange, string> = {
-    '24h': t.historyRange24h,
+    day: t.historyRangeDay,
     '48h': t.historyRange48h,
     '7d': t.historyRange7d,
     '30d': t.historyRange30d,
@@ -215,6 +256,16 @@ export function HistoricalDataView({
           ))}
         </View>
 
+        {timeRange === 'day' && (
+          <DayPicker
+            day={day}
+            today={today}
+            availableDays={availableDays}
+            onChange={setPickedDay}
+            colors={colors}
+          />
+        )}
+
         {loading ? (
           <View style={styles.centered}>
             <ActivityIndicator color={colors.primary} />
@@ -222,7 +273,7 @@ export function HistoricalDataView({
         ) : displayData.length === 0 ? (
           <View style={[styles.emptyCard, { backgroundColor: colors.surface }]}>
             <Text style={[styles.emptyText, { color: colors.textSecondary }]}>
-              {t.historyEmpty}
+              {timeRange === 'day' ? t.historyDayEmpty : t.historyEmpty}
             </Text>
           </View>
         ) : (
@@ -234,6 +285,7 @@ export function HistoricalDataView({
                 title={t.historyPriceSection}
                 stat={stats.price}
                 comparison={comparison.price}
+                comparisonTitle={comparisonTitle}
                 unit="¢"
                 colors={colors}
                 t={t}
@@ -242,6 +294,7 @@ export function HistoricalDataView({
                 title={t.historyRenewableSection}
                 stat={stats.renewable}
                 comparison={comparison.renewable}
+                comparisonTitle={comparisonTitle}
                 unit="%"
                 colors={colors}
                 t={t}
@@ -285,6 +338,12 @@ export function HistoricalDataView({
   );
 }
 
+/** Führt beide Reihen zusammen, `newer` gewinnt je Zeitstempel. */
+function mergeByTimestamp(older: EnergyData[], newer: EnergyData[]): EnergyData[] {
+  const map = new Map([...older, ...newer].map(d => [d.timestamp, d]));
+  return Array.from(map.values()).sort((a, b) => a.timestamp - b.timestamp);
+}
+
 function trendLabel(stat: SeriesStat, t: Record<string, string>): string {
   if (stat.trend === 'up') return `↑ ${t.historyTrendUp}`;
   if (stat.trend === 'down') return `↓ ${t.historyTrendDown}`;
@@ -305,12 +364,13 @@ interface StatBlockProps {
   title: string;
   stat: SeriesStat | null;
   comparison: SeriesComparison | null;
+  comparisonTitle: string;
   unit: string;
   colors: ReturnType<typeof getThemeColors>;
   t: Record<string, string>;
 }
 
-function StatBlock({ title, stat, comparison, unit, colors, t }: StatBlockProps) {
+function StatBlock({ title, stat, comparison, comparisonTitle, unit, colors, t }: StatBlockProps) {
   if (!stat) return null;
   const fmt = (v: number) => `${v.toFixed(1)} ${unit}`;
   const rows: Array<[string, string]> = [
@@ -321,7 +381,7 @@ function StatBlock({ title, stat, comparison, unit, colors, t }: StatBlockProps)
     [t.historyStatTrend, trendLabel(stat, t)],
   ];
   if (comparison) {
-    rows.push([t.historyStatVsPrev, comparisonLabel(comparison, unit)]);
+    rows.push([comparisonTitle, comparisonLabel(comparison, unit)]);
   }
   return (
     <View style={styles.statBlock}>
@@ -374,7 +434,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollViewContent: {
-    padding: 16,
+    padding: SCREEN_PADDING,
     gap: 16,
   },
   rangeRow: {
@@ -432,8 +492,8 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '600',
   },
+  // Charts rechnen mit der vollen Bildschirmbreite (useChartDimensions)
   chartBlock: {
-    borderRadius: 12,
-    overflow: 'hidden',
+    marginHorizontal: -SCREEN_PADDING,
   },
 });

@@ -6,7 +6,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const { cleanupHistory } = require('../cleanup-history');
+const { cleanupHistory, writeDayIndex } = require('../cleanup-history');
 
 const NOW = new Date('2027-01-02T12:00:00Z');
 
@@ -49,6 +49,15 @@ test('lässt fremde Dateien in Ruhe', () => {
 
 test('fehlender Ordner ist kein Fehler', () => {
   expect(cleanupHistory(path.join(dir, 'fehlt'), NOW)).toEqual([]);
+});
+
+test('schreibt eine Liste aller Tage, zu denen es Daten gibt', () => {
+  write('2026-10-04.json', '2026-10-04-hourly.json', '2025-01-01-hourly.json', 'README.md');
+  writeDayIndex(dir);
+  writeDayIndex(dir);
+  expect(JSON.parse(fs.readFileSync(path.join(dir, 'days.json'), 'utf8'))).toEqual({
+    days: ['2025-01-01', '2026-10-04'],
+  });
 });
 
 test('fetch.yml räumt history/ in allen Ländern nur über dieses Skript auf', () => {
