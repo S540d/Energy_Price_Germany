@@ -33,6 +33,8 @@ const HISTORY_INDEX_VERSION = 1;
 const HOUR_MS = 60 * 60 * 1000;
 /** 15-min points of a complete day; 92 is the short day when DST starts. */
 const COMPLETE_DAY_POINTS = 92;
+/** [date, EUR/MWh, renewable share in %] – a row of history/daily.json. */
+type DailyRow = [string, number | null, number | null];
 /** Days offered while the server does not publish a day list yet. */
 const FALLBACK_DAYS = 90;
 
@@ -143,6 +145,7 @@ export class HistoricalDataStore {
   private serverFetchAttempted = new Set<string>();
   /** Server files getDay() has already received or found missing (404). */
   private dayFilesSettled = new Set<string>();
+  private dailyRows: { loadedOn: string; rows: DailyRow[] } | null = null;
   private readonly country: CountryCode;
 
   constructor(country: CountryCode = DEFAULT_COUNTRY) {
@@ -483,6 +486,36 @@ export class HistoricalDataStore {
     }
   }
 
+  /** Zeilen aus daily.json, einmal pro Tag geladen; null = Datei gibt es (noch) nicht. */
+  private async loadDailyRows(): Promise<DailyRow[] | null> {
+    const today = this.dayString(Date.now());
+    if (this.dailyRows?.loadedOn === today) return this.dailyRows.rows;
+    const url = `${this.historyFileUrl('daily.json')}?v=${Date.now()}`;
+    const response = await fetchWithTimeout(url, {}, 10000);
+    if (!response.ok) return null;
+    const rows = (await response.json())?.days;
+    if (!Array.isArray(rows)) return null;
+    this.dailyRows = { loadedOn: today, rows };
+    return rows;
+  }
+
+  /**
+   * Tagesmittel aller Tage auf dem Server, aufsteigend – für lange Zeiträume
+   * eine Datei statt einer pro Tag. Zeitstempel 12 Uhr UTC, damit er in jeder
+   * europäischen Zeitzone auf dem richtigen Tag liegt. Offline leer.
+   */
+  async getDailyAverages(): Promise<EnergyData[]> {
+    try {
+      return ((await this.loadDailyRows()) ?? []).map(([date, marketPrice, renewableShare]) => ({
+        timestamp: Date.parse(`${date}T12:00:00Z`),
+        marketPrice,
+        renewableShare,
+      }));
+    } catch {
+      return [];
+    }
+  }
+
   /**
    * Tage mit Daten bis einschließlich heute, aufsteigend: Liste vom Server plus
    * Gerätecache. Ohne Verbindung nur der Cache.
@@ -492,11 +525,9 @@ export class HistoricalDataStore {
     const index = await this.loadIndex();
     const days = new Set([today, ...index.days.map(d => d.date)]);
     try {
-      const url = `${this.historyFileUrl('days.json')}?v=${Date.now()}`;
-      const response = await fetchWithTimeout(url, {}, 10000);
-      const serverDays: unknown = response.ok ? (await response.json())?.days : null;
-      (Array.isArray(serverDays)
-        ? serverDays
+      const rows = await this.loadDailyRows();
+      (rows
+        ? rows.map(([date]) => date)
         : this.enumerateDays(addDays(today, 1 - FALLBACK_DAYS), today)
       ).forEach(day => days.add(day));
     } catch {

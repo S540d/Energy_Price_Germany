@@ -719,8 +719,11 @@ Success? ──Yes──→ ✅ Complete
   `'hourly'` laden.
 - **Einzelne Tage:** `getDay()` liefert einen Kalendertag in der Zeitzone des
   Landes. Die Server-Dateien sind nach **UTC-Tagen** geschnitten, deshalb lädt
-  es immer die Dateien von Vortag und Tag. `listDays()` liest `history/days.json`
-  (geschrieben von `cleanup-history.js`) für den Kalender (`DayPicker.tsx`).
+  es immer die Dateien von Vortag und Tag. `listDays()` liefert die
+  Tage für den Kalender (`DayPicker.tsx`).
+- **Lange Zeiträume (90 Tage, 1 Jahr):** `getDailyAverages()` liest
+  `history/daily.json`, eine Datei je Land mit `[Datum, Preis, EE-Anteil]` pro
+  UTC-Tag (geschrieben von `cleanup-history.js`), statt einer Datei pro Tag.
 - **Period Comparison:** lädt parallel die gleich lange Vorperiode und zeigt
   „vs. Vorperiode" via `computePeriodComparison` (`historicalStats.ts`).
 

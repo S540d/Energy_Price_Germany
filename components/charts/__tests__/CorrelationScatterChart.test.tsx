@@ -98,4 +98,29 @@ describe('CorrelationScatterChart', () => {
     const data = [buildData(1)[0]];
     expect(() => renderChart({ data })).not.toThrow();
   });
+
+  const circles = (view: ReturnType<typeof renderChart>) =>
+    view.UNSAFE_root.findAll(n => typeof n.type !== 'string' && n.props.cx !== undefined);
+
+  it('shades points from old to new and explains it in a legend', () => {
+    const view = renderChart({ colorBy: 'age' });
+    const fills = circles(view).map(c => c.props.fill);
+    expect(new Set(fills).size).toBe(4);
+    expect(fills[0]).not.toBe(fills[fills.length - 1]);
+    expect(view.getByText(/Older|Älter/)).toBeTruthy();
+    expect(view.queryByText('Nacht')).toBeNull();
+  });
+
+  it('uses one color and no legend for daily averages of a short period', () => {
+    const view = renderChart({ colorBy: 'none' });
+    expect(new Set(circles(view).map(c => c.props.fill)).size).toBe(1);
+    expect(view.queryByText('Nacht')).toBeNull();
+  });
+
+  it('keeps negative prices inside the plot', () => {
+    const data = buildData(24).map((d, i) => ({ ...d, marketPrice: i * 10 - 100 }));
+    const ys = circles(renderChart({ data })).map(c => c.props.cy);
+    const positive = circles(renderChart()).map(c => c.props.cy);
+    expect(Math.max(...ys)).toBeLessThanOrEqual(Math.max(...positive) + 1);
+  });
 });

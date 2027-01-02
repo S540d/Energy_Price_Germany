@@ -111,7 +111,12 @@ describe('getDay', () => {
 
 describe('listDays', () => {
   it('lists server days, cached days and today, but no future ones', async () => {
-    server['days.json'] = { days: ['2025-11-17', '2026-12-31'] };
+    server['daily.json'] = {
+      days: [
+        ['2025-11-17', 80, 50],
+        ['2026-12-31', 90, 60],
+      ],
+    };
     await store.recordSnapshot(
       ['2027-01-01', '2027-01-03'].map(d => ({
         timestamp: Date.parse(`${d}T12:00:00Z`),
@@ -136,5 +141,36 @@ describe('listDays', () => {
   it('offers only cached days and today without a connection', async () => {
     (global.fetch as jest.Mock).mockRejectedValue(new Error('offline'));
     expect(await store.listDays()).toEqual(['2027-01-02']);
+  });
+});
+
+describe('getDailyAverages', () => {
+  it('returns one point per day, dated on that day in every European time zone', async () => {
+    server['daily.json'] = {
+      days: [
+        ['2026-12-30', 80, 50],
+        ['2026-12-31', 0, null],
+      ],
+    };
+    const days = await store.getDailyAverages();
+    expect(days.map(d => [d.marketPrice, d.renewableShare])).toEqual([
+      [80, 50],
+      [0, null],
+    ]);
+    expect(days[1].timestamp).toBe(Date.parse('2026-12-31T12:00:00Z'));
+  });
+
+  it('downloads the list only once', async () => {
+    server['daily.json'] = { days: [] };
+    await store.listDays();
+    await store.getDailyAverages();
+    expect(requested()).toEqual(['daily.json']);
+  });
+
+  it('is empty without a connection and tries again later', async () => {
+    (global.fetch as jest.Mock).mockRejectedValueOnce(new Error('offline'));
+    expect(await store.getDailyAverages()).toEqual([]);
+    server['daily.json'] = { days: [['2026-12-31', 1, 2]] };
+    expect(await store.getDailyAverages()).toHaveLength(1);
   });
 });

@@ -18,6 +18,7 @@ import {
   historicalDataStoreForCountry,
 } from '../services/historicalDataStore';
 import { addDays } from '../utils/calendarDays';
+import { correlationPoints, linearFit, MIN_CORRELATION } from '../utils/correlation';
 import { aggregateEnergyData } from '../utils/dataAggregation';
 import {
   computeHistoricalStats,
@@ -28,10 +29,11 @@ import {
 import type { EnergyData } from '../utils/metrics';
 import { COUNTRIES, type CountryCode } from '../utils/countries';
 import { DayPicker } from './DayPicker';
+import { CorrelationScatterChart } from './charts/CorrelationScatterChart';
 import { PriceBarChart } from './charts/PriceBarChart';
 import { RenewableBarChart } from './charts/RenewableBarChart';
 
-type TimeRange = 'day' | '48h' | '7d' | '30d';
+type TimeRange = 'day' | '48h' | '7d' | '30d' | '90d' | '1y';
 
 const SCREEN_PADDING = 16;
 const ACTIVE_RANGE_TEXT_COLOR = '#fff';
@@ -43,6 +45,8 @@ const RANGE_WINDOW_MS: Record<Exclude<TimeRange, 'day'>, number> = {
   '48h': 2 * DAY_MS,
   '7d': 7 * DAY_MS,
   '30d': 30 * DAY_MS,
+  '90d': 90 * DAY_MS,
+  '1y': 365 * DAY_MS,
 };
 
 // Aggregations-Bucket je Zeitbereich (0 = volle 15-min-Auflösung)
@@ -51,7 +55,14 @@ const RANGE_BUCKET_MS: Record<TimeRange, number> = {
   '48h': HOUR_MS,
   '7d': HOUR_MS,
   '30d': DAY_MS,
+  '90d': DAY_MS,
+  '1y': 7 * DAY_MS,
 };
+
+/** Diese Zeiträume kommen als Tagesmittel aus einer einzigen Datei. */
+const isLongRange = (range: TimeRange) => range === '90d' || range === '1y';
+/** Darunter wäre der Vergleich mit der Vorperiode irreführend. */
+const MIN_PREVIOUS_COVERAGE = 0.8;
 
 interface HistoricalDataViewProps {
   visible: boolean;
@@ -75,7 +86,7 @@ export function HistoricalDataView({
   gridFees,
   country,
 }: HistoricalDataViewProps) {
-  const { t } = useLanguageContext();
+  const { t, language } = useLanguageContext();
   const { theme } = useSettingsContext();
   const systemTheme = useColorScheme();
   const colors = useMemo(() => getThemeColors(theme, systemTheme || 'light'), [theme, systemTheme]);
@@ -162,7 +173,21 @@ export function HistoricalDataView({
       setLoading(false);
     }
 
+    async function loadLongRange(range: '90d' | '1y') {
+      setLoading(true);
+      const days = await historicalDataStoreForCountry(country).getDailyAverages();
+      if (cancelled) return;
+      const window = RANGE_WINDOW_MS[range];
+      const from = Date.now() - window;
+      const current = days.filter(d => d.timestamp >= from);
+      const previous = days.filter(d => d.timestamp >= from - window && d.timestamp < from);
+      setRangeData(current);
+      setPreviousData(previous.length >= current.length * MIN_PREVIOUS_COVERAGE ? previous : []);
+      setLoading(false);
+    }
+
     if (timeRange === 'day') loadDay();
+    else if (timeRange === '90d' || timeRange === '1y') loadLongRange(timeRange);
     else loadRange(timeRange);
     return () => {
       cancelled = true;
@@ -179,6 +204,30 @@ export function HistoricalDataView({
     () => computePeriodComparison(rangeData, previousData),
     [rangeData, previousData]
   );
+
+  const hasCorrelation = timeRange !== 'day' && timeRange !== '48h';
+  // Auf Viertelstunden verteilte Stundenpreise (aWATTar) gelten als interpoliert,
+  // Stunden- und Tagesmittel sind trotzdem exakt – sie sollen mitzählen.
+  const correlationData = useMemo(
+    () =>
+      (isLongRange(timeRange) ? rangeData : displayData).map(d => ({
+        ...d,
+        isMarketPriceInterpolated: false,
+      })),
+    [timeRange, rangeData, displayData]
+  );
+  const correlationInsight = useMemo(() => {
+    const fit = linearFit(correlationPoints(correlationData));
+    if (!fit) return undefined;
+    if (Math.abs(fit.r) < MIN_CORRELATION) return t.correlationNoEffect;
+    return (fit.slope < 0 ? t.correlationEffectLess : t.correlationEffectMore).replace(
+      '{amount}',
+      Math.abs(fit.slope * 10).toLocaleString(language === 'de' ? 'de-DE' : 'en-US', {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+      })
+    );
+  }, [correlationData, t, language]);
 
   const priceLabels = {
     yAxis: t.pricePerKwh,
@@ -202,12 +251,14 @@ export function HistoricalDataView({
 
   if (!visible) return null;
 
-  const ranges: TimeRange[] = ['day', '48h', '7d', '30d'];
+  const ranges: TimeRange[] = ['day', '48h', '7d', '30d', '90d', '1y'];
   const rangeLabel: Record<TimeRange, string> = {
     day: t.historyRangeDay,
     '48h': t.historyRange48h,
     '7d': t.historyRange7d,
     '30d': t.historyRange30d,
+    '90d': t.historyRange90d,
+    '1y': t.historyRange1y,
   };
 
   return (
@@ -273,14 +324,21 @@ export function HistoricalDataView({
         ) : displayData.length === 0 ? (
           <View style={[styles.emptyCard, { backgroundColor: colors.surface }]}>
             <Text style={[styles.emptyText, { color: colors.textSecondary }]}>
-              {timeRange === 'day' ? t.historyDayEmpty : t.historyEmpty}
+              {isLongRange(timeRange)
+                ? t.historyLongEmpty
+                : timeRange === 'day'
+                  ? t.historyDayEmpty
+                  : t.historyEmpty}
             </Text>
           </View>
         ) : (
           <>
             {/* Statistics (#3) */}
             <View style={[styles.statsCard, { backgroundColor: colors.surface }]}>
-              <Text style={[styles.statsTitle, { color: colors.text }]}>{t.historyStatsTitle}</Text>
+              <Text style={[styles.statsTitle, { color: colors.text }]}>
+                {t.historyStatsTitle}
+                {isLongRange(timeRange) && ` (${t.historyDailyAverages})`}
+              </Text>
               <StatBlock
                 title={t.historyPriceSection}
                 stat={stats.price}
@@ -331,6 +389,31 @@ export function HistoricalDataView({
                 accentColor={colors.accentGreen}
               />
             </View>
+
+            {hasCorrelation && (
+              <View style={styles.chartBlock}>
+                <CorrelationScatterChart
+                  title={t.correlationTitle}
+                  subtitle={timeRange === '7d' ? undefined : t.correlationDailyPoints}
+                  data={correlationData}
+                  colorBy={
+                    isLongRange(timeRange) ? 'age' : timeRange === '30d' ? 'none' : 'timeOfDay'
+                  }
+                  insightText={correlationInsight}
+                  backgroundColor={colors.surface}
+                  textColor={colors.text}
+                  gridColor={colors.gridLine}
+                  colors={colors}
+                  labels={{
+                    yAxisPrice: t.pricePerKwh,
+                    xAxisRenewables: t.renewablePercent,
+                    night: t.night,
+                    morningEvening: t.morningEvening,
+                    day: t.day,
+                  }}
+                />
+              </View>
+            )}
           </>
         )}
       </ScrollView>
@@ -439,10 +522,12 @@ const styles = StyleSheet.create({
   },
   rangeRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 8,
   },
   rangeButton: {
-    flex: 1,
+    flexGrow: 1,
+    flexBasis: 100,
     paddingVertical: 10,
     borderRadius: 8,
     alignItems: 'center',

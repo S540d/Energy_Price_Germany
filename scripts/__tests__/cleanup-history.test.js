@@ -6,7 +6,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const { cleanupHistory, writeDayIndex } = require('../cleanup-history');
+const { cleanupHistory, writeDailyAverages } = require('../cleanup-history');
 
 const NOW = new Date('2027-01-02T12:00:00Z');
 
@@ -51,13 +51,36 @@ test('fehlender Ordner ist kein Fehler', () => {
   expect(cleanupHistory(path.join(dir, 'fehlt'), NOW)).toEqual([]);
 });
 
-test('schreibt eine Liste aller Tage, zu denen es Daten gibt', () => {
-  write('2026-10-04.json', '2026-10-04-hourly.json', '2025-01-01-hourly.json', 'README.md');
-  writeDayIndex(dir);
-  writeDayIndex(dir);
-  expect(JSON.parse(fs.readFileSync(path.join(dir, 'days.json'), 'utf8'))).toEqual({
-    days: ['2025-01-01', '2026-10-04'],
+const day = (price, share) => ({
+  data: price.map((marketprice, i) => ({ marketprice, renewable_share: share[i] })),
+});
+const writeJson = (name, content) =>
+  fs.writeFileSync(path.join(dir, name), JSON.stringify(content));
+
+test('schreibt Tagesmittel aller Tage in daily.json', () => {
+  writeJson('2025-01-01-hourly.json', day([100, 50, null], [40, 60, 80]));
+  writeJson('2026-10-04.json', day([0, 0], [null, null]));
+  writeJson('2026-10-05.json', day([7, 7], [7, 7]));
+  writeJson('2026-10-05-hourly.json', day([10.123], [20.456]));
+  writeDailyAverages(dir);
+  writeDailyAverages(dir);
+  expect(JSON.parse(fs.readFileSync(path.join(dir, 'daily.json'), 'utf8'))).toEqual({
+    days: [
+      ['2025-01-01', 75, 60],
+      ['2026-10-04', 0, null],
+      ['2026-10-05', 10.12, 20.5],
+    ],
   });
+});
+
+test('eine beschädigte Datei verhindert die Tagesliste nicht', () => {
+  write('2026-10-04.json');
+  fs.writeFileSync(path.join(dir, '2026-10-05.json'), '{kaputt');
+  writeJson('2026-10-06.json', day([1], [2]));
+  writeDailyAverages(dir);
+  expect(JSON.parse(fs.readFileSync(path.join(dir, 'daily.json'), 'utf8')).days).toEqual([
+    ['2026-10-06', 1, 2],
+  ]);
 });
 
 test('fetch.yml räumt history/ in allen Ländern nur über dieses Skript auf', () => {
