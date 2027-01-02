@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [1.12.3] - 2026-12-26
+
+### Changed
+- **Intern:** Dependabot-Minor/Patch-Updates (#582), Standards synchronisiert (#583), nicht versionierte Dateien liegen unter `private/` (#584).
+
 ### Fixed
 - **„Beste Zeit in der Zukunft“ empfiehlt jetzt das wirklich günstigste Zeitfenster (#594).** Sobald die Preise für morgen vorlagen, wurden gleiche Uhrzeiten von heute und morgen gemittelt, und Fenster über Mitternacht waren nicht möglich. Jetzt wird jede Stunde einzeln gerechnet, und pro Gerät steht dabei, wann es losgeht (z. B. „Heute 23:00 – Morgen 02:00“).
 - **Bereits geladene Erneuerbaren-Werte bleiben bei einem Ausfall von Energy Charts erhalten.** Fiel die Quelle aus, überschrieb der aWATTar-Fallback die schon vorhandenen Werte mit leeren, und „Erneuerbare jetzt“ zeigte `--`, obwohl die Prognose für den Tag bereits vorlag (so am 24.12.2026 ab 13 UTC). Dasselbe gilt jetzt für die übrigen Länder, wenn nur die Erneuerbaren-Prognose fehlt.

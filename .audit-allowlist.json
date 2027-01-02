@@ -3,6 +3,9 @@
   "advisories": [
     { "id": "GHSA-5p2g-fcmc-qvqq", "package": "image-size", "reason": "DoS (Endlosschleife) in JXL/HEIF-Parser, transitiv über metro; nur lokaler/CI-Build, nicht im App-Bundle. Noch kein Upstream-Fix (alle Versionen <=2.0.2 betroffen), Tracking in #265.", "expires": "2027-02-28" },
     { "id": "GHSA-w3rx-r6r6-pgpr", "package": "image-size", "reason": "DoS (Endlosschleife) im ICNS-Parser, transitiv über metro; nur Build-Tooling. Noch kein Upstream-Fix, Tracking in #265.", "expires": "2027-02-28" },
-    { "id": "GHSA-mrhx-c7xc-m3w5", "package": "zod", "reason": "Speicher-DoS bei übergroßen Collections. Nur zod@3.25.76 via expo -> @expo/cli (Build-Tooling, nicht im App-Bundle); kein gepatchter 3.x-Release. Löst sich mit dem Expo-SDK-58-Upgrade (#542).", "expires": "2026-12-31" }
+    { "id": "GHSA-mrhx-c7xc-m3w5", "package": "zod", "reason": "Speicher-DoS bei übergroßen Collections. Nur zod@3.25.76 via expo -> @expo/cli (Build-Tooling, nicht im App-Bundle); kein gepatchter 3.x-Release. Löst sich mit dem Expo-SDK-58-Upgrade (#542).", "expires": "2026-12-31" },
+    { "id": "GHSA-42h4-gpjh-8xhf", "package": "domutils", "reason": "CPU-DoS in removeSubsets(), über react-native-svg -> css-select. Nur im Einstiegspunkt react-native-svg/css, den die App nicht importiert. Patch nur in domutils 4 (ESM-only), css-select 5 verlangt 3.x.", "expires": "2027-02-28" },
+    { "id": "GHSA-67qx-9g9r-35qr", "package": "domutils", "reason": "DoS in getFeed(), über react-native-svg -> css-select. Nur im Einstiegspunkt react-native-svg/css, den die App nicht importiert. Patch nur in domutils 4 (ESM-only), css-select 5 verlangt 3.x.", "expires": "2027-02-28" },
+    { "id": "GHSA-wp8c-jm64-5g84", "package": "parse5", "reason": "DoS durch fehlerhafte Surrogate-Paare, transitiv über jest-environment-jsdom -> jsdom; nur Tests, nicht im App-Bundle. Patch nur in parse5 8.1.1 (ESM-only), jsdom 26 verlangt 7.x.", "expires": "2027-02-28" }
   ]
 }
