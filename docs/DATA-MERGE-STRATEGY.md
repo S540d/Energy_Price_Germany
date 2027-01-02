@@ -264,7 +264,8 @@ Testing on November 19, 2025:
 
 ### Retention Policy
 - **Live data** (`marketdata.json`): 7 days rolling window
-- **History files**: 90 days retention (for app historical data feature)
+- **History files, 15-min** (`YYYY-MM-DD.json`): 90 days retention (for app historical data feature)
+- **History files, hourly** (`YYYY-MM-DD-hourly.json`): kept permanently, the only long-term record
 - **Archives**: 90 days retention (audit trail, redundant backup)
 - **Cleanup**: Automatic during each data update
 
@@ -273,6 +274,7 @@ Testing on November 19, 2025:
 History (optimized for app):
 - Per day: ~15KB (single day, 96 points)
 - 90 days: 90 × 15KB = ~1.4MB
+- Hourly, permanent: 365 × ~5KB = ~2MB per year and country (7 countries: ~13MB per year)
 
 Archives (audit/backup):
 - Per update: ~150KB
@@ -290,7 +292,8 @@ public/data/
 ├── history/                     # For app historical data feature
 │   ├── 2025-11-17.json         # ~15KB (96 points, single day)
 │   ├── 2025-11-16.json
-│   └── ... (90 days of daily files)
+│   ├── 2025-11-16-hourly.json # ~5KB (24 points), kept permanently
+│   └── ... (90 days of 15-min files)
 └── archive/                     # Audit trail / backup
     ├── marketdata_2025-11-17T12.json  # ~150KB (7-day snapshot)
     ├── marketdata_2025-11-17T15.json
@@ -328,7 +331,7 @@ The GitHub Actions workflow automatically:
 1. Creates new archive with timestamp (snapshot)
 2. Extracts yesterday's data into history file (if complete)
 3. Removes archives older than 90 days
-4. Removes history files older than 90 days
+4. Removes 15-min history files older than 90 days (`scripts/cleanup-history.js`), keeps the hourly ones
 5. Commits additions and deletions
 
 ## 📝 Maintenance Notes

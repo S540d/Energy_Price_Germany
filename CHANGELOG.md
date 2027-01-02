@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Changed
 - **Intern:** Dependabot-Minor/Patch-Updates (#582), Standards synchronisiert (#583), nicht versionierte Dateien liegen unter `private/` (#584).
+- **Intern:** Die stündlichen Verlaufsdaten (`history/YYYY-MM-DD-hourly.json`) werden nicht mehr nach 90 Tagen gelöscht. Sie sind die Grundlage für den Sprung zu einzelnen Tagen und die Korrelation über längere Zeiträume.
 
 ### Fixed
 - **„Beste Zeit in der Zukunft“ empfiehlt jetzt das wirklich günstigste Zeitfenster (#594).** Sobald die Preise für morgen vorlagen, wurden gleiche Uhrzeiten von heute und morgen gemittelt, und Fenster über Mitternacht waren nicht möglich. Jetzt wird jede Stunde einzeln gerechnet, und pro Gerät steht dabei, wann es losgeht (z. B. „Heute 23:00 – Morgen 02:00“).

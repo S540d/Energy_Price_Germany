@@ -714,6 +714,9 @@ Success? ──Yes──→ ✅ Complete
   `data/history/<date>-hourly.json` (~75% kleiner), generiert pro Tag in
   `fetch.yml`. Fällt automatisch auf die Raw-Datei zurück, wenn die
   Hourly-Variante 404t. `HistoricalDataView` nutzt `'hourly'` nur für 30d.
+  Die Stundendateien bleiben dauerhaft liegen, die 15-Minuten-Dateien nur
+  90 Tage (`scripts/cleanup-history.js`) — ältere Zeiträume daher immer mit
+  `'hourly'` laden.
 - **Period Comparison:** lädt parallel die gleich lange Vorperiode und zeigt
   „vs. Vorperiode" via `computePeriodComparison` (`historicalStats.ts`).
 
