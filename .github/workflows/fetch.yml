@@ -196,8 +196,8 @@ jobs:
             const merged = Array.from(allTimestamps).map(timestamp_ms => ({
               start_timestamp: timestamp_ms,
               end_timestamp: timestamp_ms + 15 * 60 * 1000, // 15 minutes
-              marketprice: priceMap.get(timestamp_ms) || null,
-              renewable_share: renewableMap.get(timestamp_ms) || null,
+              marketprice: priceMap.get(timestamp_ms) ?? null,
+              renewable_share: renewableMap.get(timestamp_ms) ?? null,
               unit: "Eur/MWh",
               interpolated: false
             }));
@@ -524,8 +524,8 @@ jobs:
             const merged = Array.from(allTimestamps).map(timestamp_ms => ({
               start_timestamp: timestamp_ms,
               end_timestamp: timestamp_ms + 15 * 60 * 1000,
-              marketprice: priceMap.get(timestamp_ms) || null,
-              renewable_share: renewableMap.get(timestamp_ms) || null,
+              marketprice: priceMap.get(timestamp_ms) ?? null,
+              renewable_share: renewableMap.get(timestamp_ms) ?? null,
               unit: "Eur/MWh",
               interpolated: false
             }));
@@ -822,8 +822,8 @@ jobs:
             const merged = Array.from(allTimestamps).map(timestamp_ms => ({
               start_timestamp: timestamp_ms,
               end_timestamp: timestamp_ms + 15 * 60 * 1000,
-              marketprice: priceMap.get(timestamp_ms) || null,
-              renewable_share: renewableMap.get(timestamp_ms) || null,
+              marketprice: priceMap.get(timestamp_ms) ?? null,
+              renewable_share: renewableMap.get(timestamp_ms) ?? null,
               unit: "Eur/MWh",
               interpolated: false
             }));
@@ -1097,8 +1097,8 @@ jobs:
             const merged = Array.from(allTimestamps).map(timestamp_ms => ({
               start_timestamp: timestamp_ms,
               end_timestamp: timestamp_ms + 15 * 60 * 1000,
-              marketprice: priceMap.get(timestamp_ms) || null,
-              renewable_share: renewableMap.get(timestamp_ms) || null,
+              marketprice: priceMap.get(timestamp_ms) ?? null,
+              renewable_share: renewableMap.get(timestamp_ms) ?? null,
               unit: "Eur/MWh",
               interpolated: false
             }));
@@ -1372,8 +1372,8 @@ jobs:
             const merged = Array.from(allTimestamps).map(timestamp_ms => ({
               start_timestamp: timestamp_ms,
               end_timestamp: timestamp_ms + 15 * 60 * 1000,
-              marketprice: priceMap.get(timestamp_ms) || null,
-              renewable_share: renewableMap.get(timestamp_ms) || null,
+              marketprice: priceMap.get(timestamp_ms) ?? null,
+              renewable_share: renewableMap.get(timestamp_ms) ?? null,
               unit: "Eur/MWh",
               interpolated: false
             }));
@@ -1647,8 +1647,8 @@ jobs:
             const merged = Array.from(allTimestamps).map(timestamp_ms => ({
               start_timestamp: timestamp_ms,
               end_timestamp: timestamp_ms + 15 * 60 * 1000,
-              marketprice: priceMap.get(timestamp_ms) || null,
-              renewable_share: renewableMap.get(timestamp_ms) || null,
+              marketprice: priceMap.get(timestamp_ms) ?? null,
+              renewable_share: renewableMap.get(timestamp_ms) ?? null,
               unit: "Eur/MWh",
               interpolated: false
             }));
@@ -1922,8 +1922,8 @@ jobs:
             const merged = Array.from(allTimestamps).map(timestamp_ms => ({
               start_timestamp: timestamp_ms,
               end_timestamp: timestamp_ms + 15 * 60 * 1000,
-              marketprice: priceMap.get(timestamp_ms) || null,
-              renewable_share: renewableMap.get(timestamp_ms) || null,
+              marketprice: priceMap.get(timestamp_ms) ?? null,
+              renewable_share: renewableMap.get(timestamp_ms) ?? null,
               unit: "Eur/MWh",
               interpolated: false
             }));

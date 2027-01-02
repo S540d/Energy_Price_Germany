@@ -153,7 +153,15 @@ export const translations = {
     // Historical Data View (#1, #3)
     historyViewTitle: 'Historical Data',
     historyOpen: 'History',
-    historyRange24h: '24h',
+    historyRangeDay: 'Day',
+    historyStatVsPrevDay: 'vs. previous day',
+    historyDayEmpty:
+      'No data available for this day. Without a connection, only days stored on this device can be shown.',
+    historyPreviousDay: 'Previous day',
+    historyNextDay: 'Next day',
+    historyPickDay: 'Choose a day',
+    historyPreviousMonth: 'Previous month',
+    historyNextMonth: 'Next month',
     historyRange48h: '48h',
     historyRange7d: '7 days',
     historyRange30d: '30 days',
@@ -322,7 +330,15 @@ export const translations = {
     // Historical Data View (#1, #3)
     historyViewTitle: 'Historische Daten',
     historyOpen: 'Verlauf',
-    historyRange24h: '24h',
+    historyRangeDay: 'Tag',
+    historyStatVsPrevDay: 'vs. Vortag',
+    historyDayEmpty:
+      'Für diesen Tag sind keine Daten verfügbar. Ohne Verbindung lassen sich nur auf dem Gerät gespeicherte Tage anzeigen.',
+    historyPreviousDay: 'Vorheriger Tag',
+    historyNextDay: 'Nächster Tag',
+    historyPickDay: 'Tag auswählen',
+    historyPreviousMonth: 'Vorheriger Monat',
+    historyNextMonth: 'Nächster Monat',
     historyRange48h: '48h',
     historyRange7d: '7 Tage',
     historyRange30d: '30 Tage',

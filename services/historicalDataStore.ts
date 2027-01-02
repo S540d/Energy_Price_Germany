@@ -1,9 +1,15 @@
 import { Platform } from 'react-native';
 import { Storage } from '../utils/platform';
 import type { EnergyData } from '../utils/metrics';
-import { validateMarketDataResponse, fetchWithTimeout } from '../utils/apiValidation';
+import {
+  validateMarketDataResponse,
+  fetchWithTimeout,
+  type MarketDataItem,
+} from '../utils/apiValidation';
 import type { CountryCode } from '../utils/countries';
 import { COUNTRIES, DEFAULT_COUNTRY } from '../utils/countries';
+import { aggregateEnergyData } from '../utils/dataAggregation';
+import { addDays } from '../utils/calendarDays';
 
 /**
  * Historical Data Store
@@ -23,6 +29,12 @@ import { COUNTRIES, DEFAULT_COUNTRY } from '../utils/countries';
 const HISTORY_DAY_KEY_PREFIX = 'energy_history_v1_';
 const HISTORY_INDEX_KEY_PREFIX = 'energy_history_index_v1_';
 const HISTORY_INDEX_VERSION = 1;
+
+const HOUR_MS = 60 * 60 * 1000;
+/** 15-min points of a complete day; 92 is the short day when DST starts. */
+const COMPLETE_DAY_POINTS = 92;
+/** Days offered while the server does not publish a day list yet. */
+const FALLBACK_DAYS = 90;
 
 /** Default-Obergrenze, falls kein Nutzer-Limit übergeben wird (10 MB). */
 export const DEFAULT_HISTORY_LIMIT_BYTES = 10 * 1024 * 1024;
@@ -117,8 +129,20 @@ export function dayStringFromTimestamp(ts: number, timezone: string = 'Europe/Be
   return `${year}-${month}-${day}`;
 }
 
+function toEnergyData(items: MarketDataItem[]): EnergyData[] {
+  return items.map(item => ({
+    timestamp: item.start_timestamp,
+    marketPrice: item.marketprice ?? null,
+    renewableShare: item.renewable_share ?? null,
+    isMarketPriceInterpolated: item.interpolated || false,
+    isRenewableShareInterpolated: false,
+  }));
+}
+
 export class HistoricalDataStore {
   private serverFetchAttempted = new Set<string>();
+  /** Server files getDay() has already received or found missing (404). */
+  private dayFilesSettled = new Set<string>();
   private readonly country: CountryCode;
 
   constructor(country: CountryCode = DEFAULT_COUNTRY) {
@@ -138,8 +162,11 @@ export class HistoricalDataStore {
    * `resolution: 'hourly'` zeigt auf die kleinere, vorab-aggregierte Variante (#334).
    */
   private historyDayUrl(date: string, resolution: HistoryResolution = 'raw'): string {
+    return this.historyFileUrl(resolution === 'hourly' ? `${date}-hourly.json` : `${date}.json`);
+  }
+
+  private historyFileUrl(suffix: string): string {
     const prefix = COUNTRIES[this.country].historyPathPrefix;
-    const suffix = resolution === 'hourly' ? `${date}-hourly.json` : `${date}.json`;
     return Platform.OS === 'web'
       ? `./${prefix}${suffix}`
       : `https://s540d.github.io/Energy_Price_Germany/${prefix}${suffix}`;
@@ -320,13 +347,7 @@ export class HistoricalDataStore {
       const validated = validateMarketDataResponse(json);
       if (!validated.data.length) return;
 
-      const points: EnergyData[] = validated.data.map(item => ({
-        timestamp: item.start_timestamp,
-        marketPrice: item.marketprice ?? null,
-        renewableShare: item.renewable_share ?? null,
-        isMarketPriceInterpolated: item.interpolated || false,
-        isRenewableShareInterpolated: false,
-      }));
+      const points = toEnergyData(validated.data);
 
       await this.mergeAndWriteDay(date, points, index);
     } catch {
@@ -393,6 +414,97 @@ export class HistoricalDataStore {
     } catch {
       return [];
     }
+  }
+
+  /**
+   * Liefert einen vollständigen Kalendertag in der Zeitzone des Landes.
+   *
+   * Die Server-Dateien sind nach UTC-Tagen geschnitten, ein lokaler Tag braucht
+   * deshalb die Dateien von Vortag und Tag. Nachgeladen wird, solange der Tag im
+   * Cache unvollständig ist (z.B. nur stündlich aus der 30-Tage-Ansicht). Gibt es
+   * keine 15-Minuten-Werte mehr (älter als 90 Tage), kommen Stundenwerte zurück.
+   */
+  async getDay(day: string): Promise<EnergyData[]> {
+    try {
+      const fileDates = [addDays(day, -1), day];
+      let points = await this.loadLocalDay(day, fileDates);
+
+      if (points.length < COMPLETE_DAY_POINTS) {
+        const todayUtc = new Date(Date.now()).toISOString().slice(0, 10);
+        const files = await Promise.all(
+          fileDates
+            .filter(date => date < todayUtc && !this.dayFilesSettled.has(date))
+            .map(async date => ({ date, points: await this.fetchDayFile(date) }))
+        );
+        // Index erst nach den Downloads laden, sonst überschriebe er
+        // zwischenzeitliche Snapshots.
+        const index = await this.loadIndex();
+        for (const file of files) {
+          if (file.points.length) await this.mergeAndWriteDay(file.date, file.points, index);
+        }
+        await this.saveIndex(index);
+        points = await this.loadLocalDay(day, fileDates);
+      }
+
+      const isPast = day < this.dayString(Date.now());
+      return isPast && points.length < COMPLETE_DAY_POINTS
+        ? aggregateEnergyData(points, HOUR_MS)
+        : points;
+    } catch {
+      return [];
+    }
+  }
+
+  private async loadLocalDay(day: string, fileDates: string[]): Promise<EnergyData[]> {
+    const entries = await Promise.all(fileDates.map(date => this.loadDay(date)));
+    const points = new Map<number, EnergyData>();
+    for (const point of entries.flatMap(entry => entry?.data ?? [])) {
+      if (this.dayString(point.timestamp) === day) points.set(point.timestamp, point);
+    }
+    return Array.from(points.values()).sort((a, b) => a.timestamp - b.timestamp);
+  }
+
+  /** 15-Minuten-Datei, sonst Stundendatei. Netzfehler bleiben wiederholbar. */
+  private async fetchDayFile(date: string): Promise<EnergyData[]> {
+    try {
+      for (const resolution of ['raw', 'hourly'] as const) {
+        const response = await fetchWithTimeout(this.historyDayUrl(date, resolution), {}, 10000);
+        if (response.ok) {
+          const { data } = validateMarketDataResponse(await response.json());
+          this.dayFilesSettled.add(date);
+          return toEnergyData(data);
+        }
+        if (response.status !== 404) return [];
+      }
+      this.dayFilesSettled.add(date);
+      return [];
+    } catch {
+      return [];
+    }
+  }
+
+  /**
+   * Tage mit Daten bis einschließlich heute, aufsteigend: Liste vom Server plus
+   * Gerätecache. Ohne Verbindung nur der Cache.
+   */
+  async listDays(): Promise<string[]> {
+    const today = this.dayString(Date.now());
+    const index = await this.loadIndex();
+    const days = new Set([today, ...index.days.map(d => d.date)]);
+    try {
+      const url = `${this.historyFileUrl('days.json')}?v=${Date.now()}`;
+      const response = await fetchWithTimeout(url, {}, 10000);
+      const serverDays: unknown = response.ok ? (await response.json())?.days : null;
+      (Array.isArray(serverDays)
+        ? serverDays
+        : this.enumerateDays(addDays(today, 1 - FALLBACK_DAYS), today)
+      ).forEach(day => days.add(day));
+    } catch {
+      // Offline: nur der Gerätecache
+    }
+    return Array.from(days)
+      .filter(day => day <= today)
+      .sort();
   }
 
   /**

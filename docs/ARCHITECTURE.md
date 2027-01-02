@@ -717,6 +717,10 @@ Success? ──Yes──→ ✅ Complete
   Die Stundendateien bleiben dauerhaft liegen, die 15-Minuten-Dateien nur
   90 Tage (`scripts/cleanup-history.js`) — ältere Zeiträume daher immer mit
   `'hourly'` laden.
+- **Einzelne Tage:** `getDay()` liefert einen Kalendertag in der Zeitzone des
+  Landes. Die Server-Dateien sind nach **UTC-Tagen** geschnitten, deshalb lädt
+  es immer die Dateien von Vortag und Tag. `listDays()` liest `history/days.json`
+  (geschrieben von `cleanup-history.js`) für den Kalender (`DayPicker.tsx`).
 - **Period Comparison:** lädt parallel die gleich lange Vorperiode und zeigt
   „vs. Vorperiode" via `computePeriodComparison` (`historicalStats.ts`).
 
