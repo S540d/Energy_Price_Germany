@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-01T20:55:23.906Z",
-  "berlinDay": "2027-01-01",
+  "generatedAt": "2027-01-02T10:01:45.774Z",
+  "berlinDay": "2027-01-02",
   "countries": {
     "de": {
       "available": true,
@@ -9,7 +9,7 @@
       "renewablePointsToday": 96,
       "coverageFrom": "2026-12-25T20:45:00.000Z",
       "coverageUntil": "2027-01-02T22:45:00.000Z",
-      "coverageAgeHours": -25.8
+      "coverageAgeHours": -12.7
     },
     "nl": {
       "available": true,
@@ -18,16 +18,16 @@
       "renewablePointsToday": 0,
       "coverageFrom": "2026-12-21T19:15:00.000Z",
       "coverageUntil": "2026-12-29T22:45:00.000Z",
-      "coverageAgeHours": 70.2
+      "coverageAgeHours": 83.3
     },
     "at": {
       "available": true,
       "source": "energy-charts",
       "points": 749,
-      "renewablePointsToday": 96,
+      "renewablePointsToday": 0,
       "coverageFrom": "2026-12-24T03:45:00.000Z",
       "coverageUntil": "2027-01-01T22:45:00.000Z",
-      "coverageAgeHours": -1.8
+      "coverageAgeHours": 11.3
     },
     "ch": {
       "available": true,
@@ -36,25 +36,25 @@
       "renewablePointsToday": 0,
       "coverageFrom": "2026-12-21T19:15:00.000Z",
       "coverageUntil": "2026-12-29T22:00:00.000Z",
-      "coverageAgeHours": 70.9
+      "coverageAgeHours": 84
     },
     "fr": {
       "available": true,
       "source": "energy-charts",
-      "points": 423,
+      "points": 480,
       "renewablePointsToday": 0,
-      "coverageFrom": "2026-12-24T13:15:00.000Z",
-      "coverageUntil": "2026-12-31T22:45:00.000Z",
-      "coverageAgeHours": 22.2
+      "coverageFrom": "2026-12-26T23:00:00.000Z",
+      "coverageUntil": "2027-01-02T22:45:00.000Z",
+      "coverageAgeHours": -12.7
     },
     "be": {
       "available": true,
       "source": "energy-charts",
       "points": 504,
-      "renewablePointsToday": 24,
+      "renewablePointsToday": 0,
       "coverageFrom": "2026-12-26T23:00:00.000Z",
       "coverageUntil": "2027-01-01T22:45:00.000Z",
-      "coverageAgeHours": -1.8
+      "coverageAgeHours": 11.3
     },
     "dk": {
       "available": true,
@@ -63,7 +63,7 @@
       "renewablePointsToday": 0,
       "coverageFrom": "2026-12-26T23:00:00.000Z",
       "coverageUntil": "2027-01-01T22:45:00.000Z",
-      "coverageAgeHours": -1.8
+      "coverageAgeHours": 11.3
     }
   }
 }
