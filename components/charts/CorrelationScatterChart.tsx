@@ -16,6 +16,7 @@ import {
 } from './shared';
 import { scaleToX, scaleToY } from './shared/chartScale';
 import { eurPerMwhToCtPerKwh } from '../../utils/priceUnits';
+import { correlationPoints, linearFit } from '../../utils/correlation';
 
 interface CorrelationScatterChartProps {
   title: string;
@@ -41,6 +42,32 @@ interface CorrelationScatterChartProps {
   interactionHint?: string;
   insightText?: string;
   accentColor?: string;
+  /**
+   * What the point color shows. 'age' runs from old (pale) to new (strong);
+   * with 'age' and 'none' every point is a daily average.
+   */
+  colorBy?: ColorBy;
+}
+
+type ColorBy = 'timeOfDay' | 'age' | 'none';
+
+const TIME_OF_DAY_COLORS = { night: '#2196F3', morningEvening: '#FF9800', day: '#FFEB3B' };
+// One hue, old → new; steps checked for contrast on both chart surfaces
+const AGE_COLORS = {
+  light: ['#84b9f3', '#338ced', '#1b64be', '#0e3d7e'],
+  dark: ['#1757ac', '#338ced', '#84b9f3', '#cce3fd'],
+};
+
+function isDarkColor(hex: string): boolean {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  return 0.299 * r + 0.587 * g + 0.114 * b < 128;
+}
+
+function timeOfDayColor(timestamp: number): string {
+  const hour = new Date(timestamp).getHours();
+  if (hour >= 22 || hour < 6) return TIME_OF_DAY_COLORS.night;
+  if (hour < 10 || hour >= 18) return TIME_OF_DAY_COLORS.morningEvening;
+  return TIME_OF_DAY_COLORS.day;
 }
 
 function CorrelationScatterChartComponent({
@@ -55,9 +82,11 @@ function CorrelationScatterChartComponent({
   interactionHint,
   insightText,
   accentColor,
+  colorBy = 'timeOfDay',
 }: CorrelationScatterChartProps) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const { t } = useLanguageContext();
+  const { t, language } = useLanguageContext();
+  const ageColors = isDarkColor(backgroundColor) ? AGE_COLORS.dark : AGE_COLORS.light;
 
   // Use centralized chart dimensions hook
   const {
@@ -87,18 +116,12 @@ function CorrelationScatterChartComponent({
 
   // Performance: Memoize expensive data calculations (filtering, regression, ranges)
   const chartCalcs = useMemo(() => {
-    const validData = data.filter(
-      d =>
-        d.marketPrice !== null &&
-        d.renewableShare !== null &&
-        !d.isMarketPriceInterpolated &&
-        !d.isRenewableShareInterpolated
-    );
+    const points = correlationPoints(data);
+    if (points.length === 0) return null;
 
-    if (validData.length === 0) return null;
-
-    const priceInCentValues = validData.map(d => eurPerMwhToCtPerKwh(d.marketPrice ?? 0));
-    const renewableValues = validData.map(d => d.renewableShare ?? 0);
+    const validData = points.map(p => p.item);
+    const priceInCentValues = points.map(p => p.y);
+    const renewableValues = points.map(p => p.x);
 
     const minRenewable = 0;
     const maxRenewable = Math.max(100, arrayMax(renewableValues));
@@ -107,24 +130,16 @@ function CorrelationScatterChartComponent({
     const minPriceData = arrayMin(priceInCentValues);
     const maxPriceData = arrayMax(priceInCentValues);
     const pricePadding = (maxPriceData - minPriceData) * 0.05;
-    const minPrice = Math.max(0, minPriceData - pricePadding);
+    const minPrice =
+      minPriceData < 0 ? minPriceData - pricePadding : Math.max(0, minPriceData - pricePadding);
     const maxPrice = maxPriceData + pricePadding;
     const priceRange = maxPrice - minPrice;
 
     if (priceRange === 0 || renewableRange === 0) return null;
 
-    // Lineare Regression
-    const n = validData.length;
-    const sumX = renewableValues.reduce((sum, v) => sum + v, 0);
-    const sumY = priceInCentValues.reduce((sum, v) => sum + v, 0);
-    const sumXY = renewableValues.reduce((sum, v, i) => sum + v * priceInCentValues[i], 0);
-    const sumX2 = renewableValues.reduce((sum, v) => sum + v * v, 0);
-
-    const denominator = n * sumX2 - sumX * sumX;
-    if (denominator === 0) return null;
-
-    const slope = (n * sumXY - sumX * sumY) / denominator;
-    const intercept = (sumY - slope * sumX) / n;
+    const fit = linearFit(points);
+    if (!fit) return null;
+    const { slope, intercept } = fit;
 
     // Calculate trend line points that stay within chart bounds
     let trendStartX = minRenewable;
@@ -159,6 +174,7 @@ function CorrelationScatterChartComponent({
     }
 
     return {
+      points,
       validData,
       minRenewable,
       maxRenewable,
@@ -177,15 +193,16 @@ function CorrelationScatterChartComponent({
   const scatterPoints = useMemo(() => {
     if (!chartCalcs) return [];
     const {
-      validData: vd,
+      points: pts,
       minRenewable: minR,
       renewableRange: rRange,
       minPrice: minP,
       priceRange: pRange,
     } = chartCalcs;
-    return vd.map((d, index) => {
-      const priceInCent = eurPerMwhToCtPerKwh(d.marketPrice ?? 0);
-      const x = scaleToX(d.renewableShare ?? 0, {
+    const newest = pts[pts.length - 1].item.timestamp;
+    const ageRange = newest - pts[0].item.timestamp || 1;
+    return pts.map(({ x: share, y: priceInCent, item }, index) => {
+      const x = scaleToX(share, {
         domainMin: minR,
         domainRange: rRange,
         chartWidth,
@@ -199,17 +216,27 @@ function CorrelationScatterChartComponent({
         padding,
         bottomPadding,
       });
-      const hour = new Date(d.timestamp).getHours();
-      const color =
-        hour >= 22 || hour < 6
-          ? '#2196F3'
-          : (hour >= 6 && hour < 10) || (hour >= 18 && hour < 22)
-            ? '#FF9800'
-            : '#FFEB3B';
+      const age = (newest - item.timestamp) / ageRange;
+      const color = {
+        timeOfDay: timeOfDayColor(item.timestamp),
+        age: ageColors[Math.min(3, Math.floor((1 - age) * 4))],
+        none: colors.primary,
+      }[colorBy];
 
       return { index, x, y, color };
     });
-  }, [chartCalcs, leftPadding, rightPadding, chartWidth, chartHeight, padding, bottomPadding]);
+  }, [
+    chartCalcs,
+    leftPadding,
+    rightPadding,
+    chartWidth,
+    chartHeight,
+    padding,
+    bottomPadding,
+    colorBy,
+    ageColors,
+    colors.primary,
+  ]);
 
   // Guard against invalid data
   if (!chartCalcs) return null;
@@ -271,12 +298,16 @@ function CorrelationScatterChartComponent({
               colors={colors}
             >
               <Text style={[styles.tooltipValue, { color: colors.text }]}>
-                {new Date(item.timestamp).toLocaleString('de-DE', {
-                  day: '2-digit',
-                  month: '2-digit',
-                  hour: '2-digit',
-                  minute: '2-digit',
-                })}
+                {new Date(item.timestamp).toLocaleString(
+                  language === 'de' ? 'de-DE' : 'en-US',
+                  colorBy === 'timeOfDay'
+                    ? { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }
+                    : { day: 'numeric', month: 'short', year: 'numeric' }
+                )}
+              </Text>
+              <Text style={[styles.tooltipDetail, { color: colors.textSecondary }]}>
+                {(item.renewableShare ?? 0).toFixed(0)} % ·{' '}
+                {eurPerMwhToCtPerKwh(item.marketPrice ?? 0).toFixed(1)} ¢
               </Text>
             </ChartTooltip>
           );
@@ -302,25 +333,36 @@ function CorrelationScatterChartComponent({
           )}
         </View>
         {/* Legend - hidden on small devices in portrait mode */}
-        {!(isPhone && !isLandscape) && (
+        {colorBy === 'timeOfDay' && !(isPhone && !isLandscape) && (
           <View style={styles.legendRow}>
             <View style={styles.legendItem}>
-              <View style={styles.legendDotNight} />
+              <View style={[styles.legendDot, { backgroundColor: TIME_OF_DAY_COLORS.night }]} />
               <Text style={[styles.legendLabel, { color: textColor }]}>{labels.night}</Text>
             </View>
             <View style={styles.legendItem}>
-              <View style={styles.legendDotMorningEvening} />
+              <View
+                style={[styles.legendDot, { backgroundColor: TIME_OF_DAY_COLORS.morningEvening }]}
+              />
               <Text style={[styles.legendLabel, { color: textColor }]}>
                 {labels.morningEvening}
               </Text>
             </View>
             <View style={styles.legendItem}>
-              <View style={styles.legendDotDay} />
+              <View style={[styles.legendDot, { backgroundColor: TIME_OF_DAY_COLORS.day }]} />
               <Text style={[styles.legendLabel, { color: textColor }]}>{labels.day}</Text>
             </View>
           </View>
         )}
       </View>
+      {colorBy === 'age' && (
+        <View style={styles.ageLegend}>
+          <Text style={[styles.legendLabel, { color: textColor }]}>{t.correlationOlder}</Text>
+          {ageColors.map(color => (
+            <View key={color} style={[styles.legendDot, { backgroundColor: color }]} />
+          ))}
+          <Text style={[styles.legendLabel, { color: textColor }]}>{t.correlationNewer}</Text>
+        </View>
+      )}
       <View
         style={[styles.relative, { height: chartHeight, width: viewportWidth }]}
         {...gestureContainerProps}
@@ -482,6 +524,7 @@ export const CorrelationScatterChart = React.memo(CorrelationScatterChartCompone
 
 const styles = StyleSheet.create({
   tooltipValue: { fontSize: 14, fontWeight: 'bold' },
+  tooltipDetail: { fontSize: 12 },
   headerRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -495,9 +538,8 @@ const styles = StyleSheet.create({
   hint: { fontSize: 12, fontStyle: 'italic', opacity: 0.5 },
   legendRow: { flexDirection: 'row', gap: 12, paddingRight: 10, paddingTop: 0 },
   legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  legendDotNight: { width: 12, height: 12, borderRadius: 6, backgroundColor: '#2196F3' },
-  legendDotMorningEvening: { width: 12, height: 12, borderRadius: 6, backgroundColor: '#FF9800' },
-  legendDotDay: { width: 12, height: 12, borderRadius: 6, backgroundColor: '#FFEB3B' },
+  legendDot: { width: 12, height: 12, borderRadius: 6 },
+  ageLegend: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 },
   legendLabel: { fontSize: 12, opacity: 0.7 },
   relative: { position: 'relative' },
   touchArea: { position: 'absolute', zIndex: 10 },

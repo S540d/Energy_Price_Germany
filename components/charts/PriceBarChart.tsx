@@ -16,7 +16,7 @@ import {
   NowMarkerLine,
   useChartZoom,
   ZoomResetBadge,
-  XAxisHourLabels,
+  XAxisTimeLabels,
 } from './shared';
 import { scaleToX, getBarWidth, getBarHeight, getPlotHeight } from './shared/chartScale';
 import { eurPerMwhToCtPerKwh } from '../../utils/priceUnits';
@@ -492,8 +492,8 @@ function PriceBarChartComponent({
               {labels.average} {avgMarketPrice.toFixed(2)} ¢
             </Text>
 
-            {/* X-axis labels (every 6 hours) */}
-            <XAxisHourLabels
+            {/* X-axis labels (hours or dates) */}
+            <XAxisTimeLabels
               minTime={minTime}
               maxTime={maxTime}
               timeRange={timeRange}

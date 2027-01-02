@@ -10,11 +10,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 - **Verlauf: zu einem bestimmten Tag springen.** „Tag“ ersetzt „24h“ und zeigt einen ganzen Kalendertag. Mit ‹ und › geht es zum vorigen oder nächsten Tag mit Daten, ein Tipp auf das Datum öffnet einen Monatskalender. Die Statistik vergleicht mit dem Vortag. Tage, die älter als 90 Tage sind, erscheinen in Stundenwerten.
-- **Intern:** `scripts/cleanup-history.js` schreibt je Land `history/days.json`, die Liste der Tage mit Daten für den Kalender.
+- **Verlauf: Zusammenhang von Preis und Erneuerbaren über längere Zeit.** Ab „7 Tage“ zeigt ein Korrelationsdiagramm einen Punkt pro Tag (bei 7 Tagen pro Stunde) und nennt den Effekt in ¢/kWh. Bei den neuen Zeiträumen „90 Tage“ und „1 Jahr“ werden die Punkte von älter nach neuer kräftiger, damit ein verändertes Preisniveau sichtbar wird.
+- **Intern:** `scripts/cleanup-history.js` schreibt je Land `history/daily.json` mit einem Tagesmittel pro Tag, für den Kalender und die langen Zeiträume.
 - **Ältere Tage im Verlauf:** Stundenwerte für Deutschland ab dem 17.11.2025 und für die übrigen Länder ab etwa Anfang September 2026 sind aus der Git-Historie wiederhergestellt.
 
 ### Fixed
 - **Verlauf: Diagramme ragen nicht mehr über den rechten Rand.** Bisher waren die letzten Stunden abgeschnitten.
+- **Verlauf: lesbare Zeitachse.** Ab 7 Tagen stehen dort Datumsangaben statt dicht gedrängter Uhrzeiten.
+- **Korrelationsdiagramm:** Punkte mit negativem Preis liegen nicht mehr unterhalb des Diagramms.
 - **Ein Börsenpreis von genau 0 € gilt nicht mehr als fehlend.** Der Datenabruf ersetzte 0 durch „kein Wert“, deshalb hatten Diagramme gerade in den günstigsten Viertelstunden eine Lücke. Wirkt für neu abgerufene Daten.
 
 ## [1.12.3] - 2026-12-26

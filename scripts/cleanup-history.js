@@ -3,7 +3,8 @@
 // expire after 90 days, the hourly ones (YYYY-MM-DD-hourly.json) are kept for
 // good – they are the only long-term record (~2 MB per year and country).
 // A 15-minute file without an hourly counterpart is kept as well.
-// Also writes days.json, the list of days the app offers in its calendar.
+// Also writes daily.json with one [date, price, renewable share] row per day:
+// the app's calendar and its 90-day and one-year views read it.
 //
 // Usage: node scripts/cleanup-history.js <historyDir>
 
@@ -30,10 +31,26 @@ function cleanupHistory(historyDir, now = new Date()) {
   return expired;
 }
 
-function writeDayIndex(historyDir) {
+function average(values, digits) {
+  const known = values.filter(v => v != null);
+  return known.length ? Number((known.reduce((sum, v) => sum + v, 0) / known.length).toFixed(digits)) : null;
+}
+
+function writeDailyAverages(historyDir) {
   if (!fs.existsSync(historyDir)) return;
-  const days = new Set(fs.readdirSync(historyDir).flatMap(name => DAY_FILE.exec(name)?.[1] ?? []));
-  fs.writeFileSync(path.join(historyDir, "days.json"), JSON.stringify({ days: [...days].sort() }));
+  const names = fs.readdirSync(historyDir).filter(name => DAY_FILE.test(name)).sort();
+  // '-hourly.json' sorts before '.json', so the hourly file wins
+  const fileByDay = new Map(names.reverse().map(name => [name.slice(0, 10), name]));
+  const days = [];
+  for (const [day, name] of [...fileByDay].reverse()) {
+    try {
+      const { data } = JSON.parse(fs.readFileSync(path.join(historyDir, name), "utf8"));
+      days.push([day, average(data.map(d => d.marketprice), 2), average(data.map(d => d.renewable_share), 1)]);
+    } catch (error) {
+      console.warn(`⚠️ ${name} skipped in daily.json: ${error.message}`);
+    }
+  }
+  fs.writeFileSync(path.join(historyDir, "daily.json"), JSON.stringify({ days }));
 }
 
 if (require.main === module) {
@@ -43,8 +60,8 @@ if (require.main === module) {
     process.exit(1);
   }
   const deleted = cleanupHistory(historyDir);
-  writeDayIndex(historyDir);
+  writeDailyAverages(historyDir);
   console.log(`🧹 ${historyDir}: ${deleted.length} 15-minute files older than ${DAYS_TO_KEEP} days removed, hourly files kept`);
 }
 
-module.exports = { cleanupHistory, writeDayIndex };
+module.exports = { cleanupHistory, writeDailyAverages };

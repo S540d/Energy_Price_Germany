@@ -14,7 +14,7 @@ import {
   NowMarkerLine,
   useChartZoom,
   ZoomResetBadge,
-  XAxisHourLabels,
+  XAxisTimeLabels,
 } from './shared';
 import { scaleToX, scaleToY, getBarWidth, getBarHeight, getPlotHeight } from './shared/chartScale';
 
@@ -674,8 +674,8 @@ function RenewableBarChartComponent({
               )
             )}
 
-            {/* X-axis labels (every 6 hours) */}
-            <XAxisHourLabels
+            {/* X-axis labels (hours or dates) */}
+            <XAxisTimeLabels
               minTime={minTime}
               maxTime={maxTime}
               timeRange={timeRange}
