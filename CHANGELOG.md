@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Fixed
 - **Verlauf: Diagramme ragen nicht mehr über den rechten Rand.** Bisher waren die letzten Stunden abgeschnitten.
+- **Ein Börsenpreis von genau 0 € gilt nicht mehr als fehlend.** Der Datenabruf ersetzte 0 durch „kein Wert“, deshalb hatten Diagramme gerade in den günstigsten Viertelstunden eine Lücke. Wirkt für neu abgerufene Daten.
 
 ## [1.12.3] - 2026-12-26
 
