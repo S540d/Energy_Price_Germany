@@ -91,6 +91,8 @@ export const translations = {
     costTimeline: 'Best time in the future',
     costTimelineRecommended: 'Recommended window',
     costTimelineSave: 'save vs. now',
+    costTimelineToday: 'Today',
+    costTimelineTomorrow: 'Tomorrow',
     // Other
     loadingData: 'Loading energy data...',
     renewableTitle: 'Renewable Share of Load',
@@ -257,6 +259,8 @@ export const translations = {
     costTimeline: 'Beste Zeit in der Zukunft',
     costTimelineRecommended: 'Empfohlenes Fenster',
     costTimelineSave: 'ggü. jetzt sparen',
+    costTimelineToday: 'Heute',
+    costTimelineTomorrow: 'Morgen',
     // Other
     loadingData: 'Lade Energiedaten...',
     renewableTitle: 'Erneuerbare an der Last',

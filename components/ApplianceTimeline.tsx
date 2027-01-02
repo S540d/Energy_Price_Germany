@@ -4,12 +4,18 @@ import { useLanguageContext } from '../context/LanguageContext';
 import { getThemeColors } from '../utils/theme';
 import { useSettingsContext } from '../context/SettingsContext';
 import type { Appliance } from './CostCalculator';
-import { eurPerMwhToCtPerKwh } from '../utils/priceUnits';
-
-interface PricePoint {
-  start_timestamp: number;
-  marketprice: number; // EUR/MWh
-}
+import {
+  buildColumns,
+  buildHourSlots,
+  columnSlots,
+  findBestWindow,
+  HOUR_MS,
+  isInWindow,
+  isSameLocalDay,
+  priceWhenStartingNow,
+  startOfHour,
+} from '../utils/applianceWindow';
+import type { ApplianceWindow, Column, PricePoint } from '../utils/applianceWindow';
 
 interface ApplianceTimelineProps {
   appliances: Appliance[];
@@ -17,152 +23,38 @@ interface ApplianceTimelineProps {
   gridFees: number; // ct/kWh
 }
 
-interface HourSlot {
-  hour: number; // 0–23, always Berlin local time via getHours()
-  label: string;
-  avgPriceCtPerKwh: number;
-}
-
 interface ApplianceResult {
   appliance: Appliance;
-  /** Hours belonging to the optimal run window (may wrap past midnight). */
-  windowHours: Set<number>;
-  bestStartHour: number;
-  currentAvgPrice: number;
+  /** Null if the known prices contain no gapless window of the required length. */
+  runWindow: ApplianceWindow | null;
   savingsEuro: number;
-  bestCost: number;
+  bestCost: number | null;
 }
-
-/**
- * A rendered column is either a single hour cell or a collapsed gap block
- * representing multiple consecutive "uninteresting" hours.
- */
-type Column = { type: 'hour'; slot: HourSlot } | { type: 'gap'; hours: number[] };
 
 const HOUR_CELL_WIDTH = 36;
 const GAP_CELL_WIDTH = 20;
 const ROW_LABEL_WIDTH = 130;
 
-function buildHourSlots(
-  priceData: PricePoint[],
-  gridFees: number,
-  currentHourStartMs: number
-): HourSlot[] {
-  const hourMap = new Map<number, number[]>();
+const formatCost = (euro: number) =>
+  euro < 0.1 ? `${(euro * 100).toFixed(0)}¢` : `${euro.toFixed(2)}€`;
 
-  priceData.forEach(item => {
-    // Only include slots that start at or after the beginning of the current hour.
-    // This correctly excludes past timestamps from previous days even when their
-    // hour-of-day value is >= currentHour (e.g. yesterday's 18:00 with currentHour=15).
-    if (item.start_timestamp < currentHourStartMs) return;
-    const date = new Date(item.start_timestamp);
-    const hour = date.getHours();
-    const priceCtPerKwh = eurPerMwhToCtPerKwh(item.marketprice) + gridFees;
-    const existing = hourMap.get(hour) ?? [];
-    existing.push(priceCtPerKwh);
-    hourMap.set(hour, existing);
-  });
+const twoDigits = (hour: number) => hour.toString().padStart(2, '0');
 
-  const slots: HourSlot[] = [];
-  for (let h = 0; h < 24; h++) {
-    const prices = hourMap.get(h);
-    if (!prices || prices.length === 0) continue;
-    const avg = prices.reduce((a, b) => a + b, 0) / prices.length;
-    slots.push({ hour: h, label: h.toString().padStart(2, '0'), avgPriceCtPerKwh: avg });
+const columnWidth = (column: Column) => (column.type === 'gap' ? GAP_CELL_WIDTH : HOUR_CELL_WIDTH);
+
+const columnInWindow = (column: Column | undefined, runWindow: ApplianceWindow | null) =>
+  column !== undefined && columnSlots(column).some(slot => isInWindow(slot, runWindow));
+
+/** Consecutive columns of the same day, for the day header above the hours. */
+function groupByDay(columns: Column[]): { startMs: number; width: number }[] {
+  const days: { startMs: number; width: number }[] = [];
+  for (const column of columns) {
+    const { startMs } = columnSlots(column)[0];
+    const day = days[days.length - 1];
+    if (day && isSameLocalDay(day.startMs, startMs)) day.width += columnWidth(column);
+    else days.push({ startMs, width: columnWidth(column) });
   }
-  return slots;
-}
-
-/**
- * Finds the cheapest consecutive window of `durationHours` hours.
- * Works on actual hour values (not array indices) so sparse data doesn't
- * cause non-consecutive hours to be treated as adjacent.
- * Returns the set of hours in the window and metadata.
- */
-function findBestWindow(
-  slots: HourSlot[],
-  durationHours: number
-): { windowHours: Set<number>; startHour: number; avgPrice: number } | null {
-  if (slots.length < durationHours) return null;
-
-  // Build a lookup: hour → price
-  const priceByHour = new Map<number, number>(slots.map(s => [s.hour, s.avgPriceCtPerKwh]));
-
-  let bestAvg = Infinity;
-  let bestStartIdx = 0;
-
-  for (let i = 0; i <= slots.length - durationHours; i++) {
-    // Verify the window is truly consecutive (handles sparse slots)
-    let consecutive = true;
-    for (let j = i; j < i + durationHours - 1; j++) {
-      if (slots[j + 1].hour !== slots[j].hour + 1) {
-        consecutive = false;
-        break;
-      }
-    }
-    if (!consecutive) continue;
-
-    let sum = 0;
-    for (let j = i; j < i + durationHours; j++) sum += slots[j].avgPriceCtPerKwh;
-    const avg = sum / durationHours;
-    if (avg < bestAvg) {
-      bestAvg = avg;
-      bestStartIdx = i;
-    }
-  }
-
-  if (bestAvg === Infinity) return null; // no consecutive window found
-
-  const startHour = slots[bestStartIdx].hour;
-  const windowHours = new Set<number>();
-  for (let j = 0; j < durationHours; j++) {
-    windowHours.add((startHour + j) % 24);
-  }
-
-  // Re-calculate avgPrice from the priceByHour map for accuracy
-  let sum = 0;
-  windowHours.forEach(h => {
-    sum += priceByHour.get(h) ?? 0;
-  });
-  const avgPrice = sum / durationHours;
-
-  return { windowHours, startHour, avgPrice };
-}
-
-/**
- * Builds Column descriptors. Consecutive uninteresting hours (≥2) are
- * merged into a single narrow gap column.
- */
-function buildColumns(slots: HourSlot[], results: ApplianceResult[]): Column[] {
-  const interesting = new Set<number>();
-  results.forEach(r => r.windowHours.forEach(h => interesting.add(h)));
-
-  const columns: Column[] = [];
-  let gapAccum: number[] = [];
-
-  const flush = () => {
-    if (gapAccum.length >= 2) {
-      columns.push({ type: 'gap', hours: gapAccum });
-    } else {
-      gapAccum.forEach(h => {
-        const slot = slots.find(s => s.hour === h);
-        if (slot) columns.push({ type: 'hour', slot });
-      });
-    }
-    gapAccum = [];
-  };
-
-  slots.forEach(slot => {
-    if (interesting.has(slot.hour)) {
-      flush();
-      columns.push({ type: 'hour', slot });
-    } else {
-      gapAccum.push(slot.hour);
-    }
-  });
-  flush();
-
-  return columns;
+  return days;
 }
 
 function ApplianceTimelineComponent({ appliances, priceData, gridFees }: ApplianceTimelineProps) {
@@ -171,61 +63,59 @@ function ApplianceTimelineComponent({ appliances, priceData, gridFees }: Applian
   const systemTheme = useColorScheme();
   const colors = useMemo(() => getThemeColors(theme, systemTheme || 'light'), [theme, systemTheme]);
 
-  const currentHour = useMemo(() => new Date().getHours(), []);
-
   // Start of the current hour in ms – used to filter out past timestamps correctly
   // across multi-day rolling data windows (prevents yesterday's 18:00 from being
   // treated as a future slot when currentHour is also 18).
-  const currentHourStartMs = useMemo(() => {
-    const now = new Date();
-    now.setMinutes(0, 0, 0);
-    return now.getTime();
-  }, []);
+  const currentHourStartMs = useMemo(() => startOfHour(Date.now()), []);
 
   const slots = useMemo(
     () => buildHourSlots(priceData, gridFees, currentHourStartMs),
     [priceData, gridFees, currentHourStartMs]
   );
 
-  const results: ApplianceResult[] = useMemo(() => {
-    if (slots.length === 0) return [];
+  const results: ApplianceResult[] = useMemo(
+    () =>
+      appliances.map(appliance => {
+        const runWindow = findBestWindow(slots, appliance.durationHours);
+        const priceNow = priceWhenStartingNow(slots, appliance.durationHours, currentHourStartMs);
+        const toEuro = (ctPerKwh: number) => (appliance.kwh * ctPerKwh) / 100;
 
-    return appliances.map(appliance => {
-      const best = findBestWindow(slots, appliance.durationHours);
+        return {
+          appliance,
+          runWindow,
+          bestCost: runWindow && toEuro(runWindow.avgPrice),
+          savingsEuro: runWindow && priceNow !== null ? toEuro(priceNow - runWindow.avgPrice) : 0,
+        };
+      }),
+    [slots, appliances, currentHourStartMs]
+  );
 
-      // Average price starting from the current slot for the appliance duration
-      const currentSlotIdx = slots.findIndex(s => s.hour >= currentHour);
-      let currentAvgPrice = slots[slots.length - 1]?.avgPriceCtPerKwh ?? 0; // fallback: last known slot
-      if (currentSlotIdx >= 0) {
-        const end = Math.min(currentSlotIdx + appliance.durationHours, slots.length);
-        const count = end - currentSlotIdx;
-        if (count > 0) {
-          const sum = slots.slice(currentSlotIdx, end).reduce((a, s) => a + s.avgPriceCtPerKwh, 0);
-          currentAvgPrice = sum / count;
-        }
-      }
+  const columns = useMemo(
+    () =>
+      buildColumns(
+        slots,
+        results.map(r => r.runWindow)
+      ),
+    [slots, results]
+  );
+  const days = useMemo(() => groupByDay(columns), [columns]);
 
-      const bestAvgPrice = best ? best.avgPrice : currentAvgPrice;
-      const bestStartHour = best ? best.startHour : currentHour;
-      const windowHours =
-        best?.windowHours ??
-        (() => {
-          const s = new Set<number>();
-          for (let j = 0; j < appliance.durationHours; j++) {
-            s.add((currentHour + j) % 24);
-          }
-          return s;
-        })();
-
-      const currentCost = (appliance.kwh * currentAvgPrice) / 100;
-      const bestCost = (appliance.kwh * bestAvgPrice) / 100;
-      const savingsEuro = Math.max(0, currentCost - bestCost);
-
-      return { appliance, windowHours, bestStartHour, currentAvgPrice, savingsEuro, bestCost };
+  const dayLabel = (ms: number) => {
+    if (isSameLocalDay(ms, currentHourStartMs)) return t.costTimelineToday;
+    const tomorrow = new Date(currentHourStartMs);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    if (isSameLocalDay(ms, tomorrow.getTime())) return t.costTimelineTomorrow;
+    return new Date(ms).toLocaleDateString(language === 'de' ? 'de-DE' : 'en-US', {
+      weekday: 'short',
     });
-  }, [slots, appliances, currentHour]);
+  };
 
-  const columns = useMemo(() => buildColumns(slots, results), [slots, results]);
+  const windowLabel = ({ startMs, endMs }: ApplianceWindow) => {
+    const clock = (ms: number) => `${twoDigits(new Date(ms).getHours())}:00`;
+    // Name the end day only if the window really runs into it (ending at 00:00 does not).
+    const endDay = isSameLocalDay(startMs, endMs - HOUR_MS) ? '' : `${dayLabel(endMs - HOUR_MS)} `;
+    return `${dayLabel(startMs)} ${clock(startMs)} – ${endDay}${clock(endMs)}`;
+  };
 
   if (slots.length === 0) return null;
 
@@ -235,25 +125,44 @@ function ApplianceTimelineComponent({ appliances, priceData, gridFees }: Applian
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
         <View>
+          {/* Day header */}
+          <View style={styles.dayRow}>
+            <View style={{ width: ROW_LABEL_WIDTH }} />
+            {days.map((day, di) => (
+              <Text
+                key={day.startMs}
+                style={[
+                  styles.dayLabel,
+                  { width: day.width, color: colors.textSecondary },
+                  di > 0 && styles.daySeparator,
+                  di > 0 && { borderLeftColor: colors.textTertiary },
+                ]}
+                numberOfLines={1}
+              >
+                {dayLabel(day.startMs)}
+              </Text>
+            ))}
+          </View>
+
           {/* Header row */}
           <View style={styles.headerRow}>
             <View style={{ width: ROW_LABEL_WIDTH }} />
-            {columns.map((col, ci) => {
+            {columns.map(col => {
               if (col.type === 'gap') {
-                const first = col.hours[0];
-                const last = col.hours[col.hours.length - 1];
+                const first = col.slots[0];
+                const last = col.slots[col.slots.length - 1];
                 return (
-                  <View key={`gap-${first}`} style={styles.gapCell}>
+                  <View key={first.startMs} style={styles.gapCell}>
                     <Text style={[styles.gapLabel, { color: colors.textTertiary }]}>
-                      {first.toString().padStart(2, '0')}–{last.toString().padStart(2, '0')}
+                      {twoDigits(first.hour)}–{twoDigits(last.hour)}
                     </Text>
                   </View>
                 );
               }
               return (
-                <View key={`h-${col.slot.hour}-${ci}`} style={styles.hourCell}>
+                <View key={col.slot.startMs} style={styles.hourCell}>
                   <Text style={[styles.hourLabel, { color: colors.textTertiary }]}>
-                    {col.slot.label}
+                    {twoDigits(col.slot.hour)}
                   </Text>
                 </View>
               );
@@ -263,7 +172,7 @@ function ApplianceTimelineComponent({ appliances, priceData, gridFees }: Applian
 
           {/* Appliance rows */}
           {results.map(result => {
-            const { appliance, windowHours, savingsEuro, bestCost } = result;
+            const { appliance, runWindow, savingsEuro, bestCost } = result;
             const name = language === 'de' ? appliance.nameDE : appliance.nameEN;
 
             return (
@@ -273,50 +182,25 @@ function ApplianceTimelineComponent({ appliances, priceData, gridFees }: Applian
                   <Text style={[styles.rowName, { color: colors.text }]} numberOfLines={2}>
                     {name}
                   </Text>
+                  {runWindow && (
+                    <Text style={[styles.rowWindow, { color: colors.success }]}>
+                      {windowLabel(runWindow)}
+                    </Text>
+                  )}
                 </View>
                 {/* Columns */}
                 {columns.map((col, ci) => {
-                  if (col.type === 'gap') {
-                    const anyInWindow = col.hours.some(h => windowHours.has(h));
-                    return (
-                      <View
-                        key={`gap-${col.hours[0]}`}
-                        style={[
-                          styles.gapCell,
-                          anyInWindow && styles.windowBorder,
-                          anyInWindow && {
-                            backgroundColor: `${colors.success}30`,
-                            borderColor: colors.success,
-                          },
-                        ]}
-                      />
-                    );
-                  }
+                  const key = columnSlots(col)[0].startMs;
+                  // Gap columns only hold hours that are in no recommended window at all
+                  if (col.type === 'gap') return <View key={key} style={styles.gapCell} />;
 
-                  const inWindow = windowHours.has(col.slot.hour);
-
-                  // Determine rounded corners: round left if no previous column is in-window
-                  const prevCol = ci > 0 ? columns[ci - 1] : null;
-                  const nextCol = ci < columns.length - 1 ? columns[ci + 1] : null;
-                  const prevInWindow =
-                    prevCol?.type === 'gap'
-                      ? prevCol.hours.some(h => windowHours.has(h))
-                      : prevCol?.type === 'hour'
-                        ? windowHours.has(prevCol.slot.hour)
-                        : false;
-                  const nextInWindow =
-                    nextCol?.type === 'gap'
-                      ? nextCol.hours.some(h => windowHours.has(h))
-                      : nextCol?.type === 'hour'
-                        ? windowHours.has(nextCol.slot.hour)
-                        : false;
-
-                  const roundLeft = inWindow && !prevInWindow;
-                  const roundRight = inWindow && !nextInWindow;
+                  const inWindow = isInWindow(col.slot, runWindow);
+                  const roundLeft = inWindow && !columnInWindow(columns[ci - 1], runWindow);
+                  const roundRight = inWindow && !columnInWindow(columns[ci + 1], runWindow);
 
                   return (
                     <View
-                      key={`h-${col.slot.hour}-${ci}`}
+                      key={key}
                       style={[
                         styles.hourCell,
                         inWindow && styles.windowBorder,
@@ -333,10 +217,10 @@ function ApplianceTimelineComponent({ appliances, priceData, gridFees }: Applian
                 {/* Cost column */}
                 <View style={styles.costCell}>
                   <Text style={[styles.costAmount, { color: colors.text }]}>
-                    {bestCost < 0.1 ? `${(bestCost * 100).toFixed(0)}¢` : `${bestCost.toFixed(2)}€`}
+                    {bestCost === null ? '–' : formatCost(bestCost)}
                     {savingsEuro > 0.001 && (
                       <Text style={{ color: colors.success }}>
-                        {` (-${savingsEuro < 0.1 ? `${(savingsEuro * 100).toFixed(0)}¢` : `${savingsEuro.toFixed(2)}€`})`}
+                        {` (-${formatCost(savingsEuro)})`}
                       </Text>
                     )}
                   </Text>
@@ -391,10 +275,24 @@ const styles = StyleSheet.create({
     minHeight: 44,
     marginVertical: 3,
   },
-  rowLabel: {
+  dayRow: {
     flexDirection: 'row',
-    alignItems: 'center',
+  },
+  dayLabel: {
+    fontSize: 11,
+    fontWeight: '600',
+    paddingLeft: 4,
+  },
+  daySeparator: {
+    borderLeftWidth: 1,
+  },
+  rowLabel: {
+    justifyContent: 'center',
     paddingRight: 8,
+  },
+  rowWindow: {
+    fontSize: 11,
+    marginTop: 2,
   },
   rowName: {
     fontSize: 13,

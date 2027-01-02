@@ -466,37 +466,9 @@ jobs:
             echo "✓ No old archives to clean up"
           fi
 
-      - name: Cleanup old history files (keep 90 days)
+      - name: Cleanup old history files (15-min 90 days, hourly forever)
         if: steps.compare.outputs.new_data == 'true'
-        run: |
-          HISTORY_DIR="public/data/history"
-          DAYS_TO_KEEP=90
-
-          if [ -d "$HISTORY_DIR" ]; then
-            BEFORE_COUNT=$(ls -1 "$HISTORY_DIR"/*.json 2>/dev/null | wc -l)
-            CUTOFF_DATE=$(date -u -d "$DAYS_TO_KEEP days ago" +"%Y-%m-%d" 2>/dev/null || date -u -v-${DAYS_TO_KEEP}d +"%Y-%m-%d")
-
-            DELETED=0
-            for file in "$HISTORY_DIR"/*.json; do
-              if [ -f "$file" ]; then
-                # Filename is date: 2025-11-17.json
-                FILE_DATE=$(basename "$file" .json)
-                if [ "$FILE_DATE" \< "$CUTOFF_DATE" ]; then
-                  rm "$file"
-                  DELETED=$((DELETED + 1))
-                fi
-              fi
-            done
-
-            AFTER_COUNT=$(ls -1 "$HISTORY_DIR"/*.json 2>/dev/null | wc -l)
-
-            if [ $DELETED -gt 0 ]; then
-              echo "🧹 Cleaned up $DELETED old history files (> $DAYS_TO_KEEP days)"
-              echo "📁 History count: $BEFORE_COUNT → $AFTER_COUNT"
-            else
-              echo "✓ No old history files to clean up"
-            fi
-          fi
+        run: node scripts/cleanup-history.js public/data/history
 
       - name: Cleanup temporary file
         if: steps.compare.outputs.new_data == 'false'
@@ -793,32 +765,9 @@ jobs:
             echo "✓ No old NL archives to clean up"
           fi
 
-      - name: Cleanup old NL history files (keep 90 days)
+      - name: Cleanup old NL history files (15-min 90 days, hourly forever)
         if: steps.compare_nl.outputs.new_data == 'true'
-        run: |
-          HISTORY_DIR="public/data/nl/history"
-          DAYS_TO_KEEP=90
-
-          if [ -d "$HISTORY_DIR" ]; then
-            CUTOFF_DATE=$(date -u -d "$DAYS_TO_KEEP days ago" +"%Y-%m-%d" 2>/dev/null || date -u -v-${DAYS_TO_KEEP}d +"%Y-%m-%d")
-
-            DELETED=0
-            for file in "$HISTORY_DIR"/*.json; do
-              if [ -f "$file" ]; then
-                FILE_DATE=$(basename "$file" .json)
-                if [ "$FILE_DATE" \< "$CUTOFF_DATE" ]; then
-                  rm "$file"
-                  DELETED=$((DELETED + 1))
-                fi
-              fi
-            done
-
-            if [ $DELETED -gt 0 ]; then
-              echo "🧹 Cleaned up $DELETED old NL history files (> $DAYS_TO_KEEP days)"
-            else
-              echo "✓ No old NL history files to clean up"
-            fi
-          fi
+        run: node scripts/cleanup-history.js public/data/nl/history
 
       - name: Cleanup NL temporary file
         if: steps.compare_nl.outputs.new_data == 'false'
@@ -1091,22 +1040,9 @@ jobs:
           done
           [ $DELETED -gt 0 ] && echo "🧹 Cleaned up $DELETED old AT archives" || echo "✓ No old AT archives to clean up"
 
-      - name: Cleanup old AT history files (keep 90 days)
+      - name: Cleanup old AT history files (15-min 90 days, hourly forever)
         if: steps.compare_at.outputs.new_data == 'true'
-        run: |
-          HISTORY_DIR="public/data/at/history"
-          DAYS_TO_KEEP=90
-          if [ -d "$HISTORY_DIR" ]; then
-            CUTOFF_DATE=$(date -u -d "$DAYS_TO_KEEP days ago" +"%Y-%m-%d" 2>/dev/null || date -u -v-${DAYS_TO_KEEP}d +"%Y-%m-%d")
-            DELETED=0
-            for file in "$HISTORY_DIR"/*.json; do
-              if [ -f "$file" ]; then
-                FILE_DATE=$(basename "$file" .json)
-                [ "$FILE_DATE" \< "$CUTOFF_DATE" ] && rm "$file" && DELETED=$((DELETED + 1))
-              fi
-            done
-            [ $DELETED -gt 0 ] && echo "🧹 Cleaned up $DELETED old AT history files" || echo "✓ No old AT history files to clean up"
-          fi
+        run: node scripts/cleanup-history.js public/data/at/history
 
       - name: Cleanup AT temporary file
         if: steps.compare_at.outputs.new_data == 'false'
@@ -1379,22 +1315,9 @@ jobs:
           done
           [ $DELETED -gt 0 ] && echo "🧹 Cleaned up $DELETED old CH archives" || echo "✓ No old CH archives to clean up"
 
-      - name: Cleanup old CH history files (keep 90 days)
+      - name: Cleanup old CH history files (15-min 90 days, hourly forever)
         if: steps.compare_ch.outputs.new_data == 'true'
-        run: |
-          HISTORY_DIR="public/data/ch/history"
-          DAYS_TO_KEEP=90
-          if [ -d "$HISTORY_DIR" ]; then
-            CUTOFF_DATE=$(date -u -d "$DAYS_TO_KEEP days ago" +"%Y-%m-%d" 2>/dev/null || date -u -v-${DAYS_TO_KEEP}d +"%Y-%m-%d")
-            DELETED=0
-            for file in "$HISTORY_DIR"/*.json; do
-              if [ -f "$file" ]; then
-                FILE_DATE=$(basename "$file" .json)
-                [ "$FILE_DATE" \< "$CUTOFF_DATE" ] && rm "$file" && DELETED=$((DELETED + 1))
-              fi
-            done
-            [ $DELETED -gt 0 ] && echo "🧹 Cleaned up $DELETED old CH history files" || echo "✓ No old CH history files to clean up"
-          fi
+        run: node scripts/cleanup-history.js public/data/ch/history
 
       - name: Cleanup CH temporary file
         if: steps.compare_ch.outputs.new_data == 'false'
@@ -1667,22 +1590,9 @@ jobs:
           done
           [ $DELETED -gt 0 ] && echo "🧹 Cleaned up $DELETED old FR archives" || echo "✓ No old FR archives to clean up"
 
-      - name: Cleanup old FR history files (keep 90 days)
+      - name: Cleanup old FR history files (15-min 90 days, hourly forever)
         if: steps.compare_fr.outputs.new_data == 'true'
-        run: |
-          HISTORY_DIR="public/data/fr/history"
-          DAYS_TO_KEEP=90
-          if [ -d "$HISTORY_DIR" ]; then
-            CUTOFF_DATE=$(date -u -d "$DAYS_TO_KEEP days ago" +"%Y-%m-%d" 2>/dev/null || date -u -v-${DAYS_TO_KEEP}d +"%Y-%m-%d")
-            DELETED=0
-            for file in "$HISTORY_DIR"/*.json; do
-              if [ -f "$file" ]; then
-                FILE_DATE=$(basename "$file" .json)
-                [ "$FILE_DATE" \< "$CUTOFF_DATE" ] && rm "$file" && DELETED=$((DELETED + 1))
-              fi
-            done
-            [ $DELETED -gt 0 ] && echo "🧹 Cleaned up $DELETED old FR history files" || echo "✓ No old FR history files to clean up"
-          fi
+        run: node scripts/cleanup-history.js public/data/fr/history
 
       - name: Cleanup FR temporary file
         if: steps.compare_fr.outputs.new_data == 'false'
@@ -1955,22 +1865,9 @@ jobs:
           done
           [ $DELETED -gt 0 ] && echo "🧹 Cleaned up $DELETED old BE archives" || echo "✓ No old BE archives to clean up"
 
-      - name: Cleanup old BE history files (keep 90 days)
+      - name: Cleanup old BE history files (15-min 90 days, hourly forever)
         if: steps.compare_be.outputs.new_data == 'true'
-        run: |
-          HISTORY_DIR="public/data/be/history"
-          DAYS_TO_KEEP=90
-          if [ -d "$HISTORY_DIR" ]; then
-            CUTOFF_DATE=$(date -u -d "$DAYS_TO_KEEP days ago" +"%Y-%m-%d" 2>/dev/null || date -u -v-${DAYS_TO_KEEP}d +"%Y-%m-%d")
-            DELETED=0
-            for file in "$HISTORY_DIR"/*.json; do
-              if [ -f "$file" ]; then
-                FILE_DATE=$(basename "$file" .json)
-                [ "$FILE_DATE" \< "$CUTOFF_DATE" ] && rm "$file" && DELETED=$((DELETED + 1))
-              fi
-            done
-            [ $DELETED -gt 0 ] && echo "🧹 Cleaned up $DELETED old BE history files" || echo "✓ No old BE history files to clean up"
-          fi
+        run: node scripts/cleanup-history.js public/data/be/history
 
       - name: Cleanup BE temporary file
         if: steps.compare_be.outputs.new_data == 'false'
@@ -2243,22 +2140,9 @@ jobs:
           done
           [ $DELETED -gt 0 ] && echo "🧹 Cleaned up $DELETED old DK archives" || echo "✓ No old DK archives to clean up"
 
-      - name: Cleanup old DK history files (keep 90 days)
+      - name: Cleanup old DK history files (15-min 90 days, hourly forever)
         if: steps.compare_dk.outputs.new_data == 'true'
-        run: |
-          HISTORY_DIR="public/data/dk/history"
-          DAYS_TO_KEEP=90
-          if [ -d "$HISTORY_DIR" ]; then
-            CUTOFF_DATE=$(date -u -d "$DAYS_TO_KEEP days ago" +"%Y-%m-%d" 2>/dev/null || date -u -v-${DAYS_TO_KEEP}d +"%Y-%m-%d")
-            DELETED=0
-            for file in "$HISTORY_DIR"/*.json; do
-              if [ -f "$file" ]; then
-                FILE_DATE=$(basename "$file" .json)
-                [ "$FILE_DATE" \< "$CUTOFF_DATE" ] && rm "$file" && DELETED=$((DELETED + 1))
-              fi
-            done
-            [ $DELETED -gt 0 ] && echo "🧹 Cleaned up $DELETED old DK history files" || echo "✓ No old DK history files to clean up"
-          fi
+        run: node scripts/cleanup-history.js public/data/dk/history
 
       - name: Cleanup DK temporary file
         if: steps.compare_dk.outputs.new_data == 'false'

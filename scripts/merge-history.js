@@ -13,6 +13,22 @@ const path = require("path");
 
 const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 
+// A fresh point without renewable_share (aWATTar fallback, failed
+// ren_share_forecast) must not erase a value we already published for the same
+// timestamp. Fresh non-null values always win.
+function keepKnownRenewables(existingItems, freshItems) {
+  const known = new Map();
+  existingItems.forEach(item => {
+    if (item.renewable_share != null) known.set(item.start_timestamp, item.renewable_share);
+  });
+
+  return freshItems.map(item =>
+    item.renewable_share == null && known.has(item.start_timestamp)
+      ? { ...item, renewable_share: known.get(item.start_timestamp) }
+      : item
+  );
+}
+
 function mergeHistory(dataDir) {
   const newFile = path.join(dataDir, "marketdata_new.json");
   const existingFile = path.join(dataDir, "marketdata.json");
@@ -44,7 +60,7 @@ function mergeHistory(dataDir) {
     // Keep old data that's not in the new fetch (preserve history)
     const oldDataToKeep = existingData.data.filter(item => !newDataMap.has(item.start_timestamp));
 
-    let mergedData = [...oldDataToKeep, ...finalData];
+    let mergedData = [...oldDataToKeep, ...keepKnownRenewables(existingData.data, finalData)];
     mergedData.sort((a, b) => a.start_timestamp - b.start_timestamp);
 
     const cutoffTime = Date.now() - MAX_AGE_MS;
@@ -74,4 +90,4 @@ if (require.main === module) {
   mergeHistory(dataDir);
 }
 
-module.exports = { mergeHistory };
+module.exports = { mergeHistory, keepKnownRenewables };

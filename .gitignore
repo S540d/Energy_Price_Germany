@@ -57,6 +57,10 @@ PFLICHTENHEFT.md
 FooterSpezifikation.md
 docs/private/
 
+# Nicht versionierte Projektdateien: Symlink auf Programmierung/_private/<Repo>
+# (Keystore, credentials.json, aab-archive/, docs/) – gesichert via Synology Drive
+/private
+
 # Keystore directory (signing docs + fingerprints)
 keystore/
 

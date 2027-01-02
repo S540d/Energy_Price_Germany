@@ -15,16 +15,17 @@
 
 - **Java 17** (`java -version` sollte `openjdk 17` zeigen)
   - Falls nicht vorhanden: `brew install openjdk@17`
-- **Keystore** `@devsven__Energy_Price_Germany.jks` im Projekt-Root (gitignored)
-- **Credentials** `credentials.json` im Projekt-Root (gitignored)
+- **Keystore** `private/@devsven__Energy_Price_Germany.jks` (gitignored)
+- **Credentials** `private/credentials.json` (gitignored)
+- `private/` ist ein Symlink auf `Programmierung/_private/EnergyPriceGermany/` (via Synology Drive gesichert). Auf einem neuen Rechner: Drive-Ordner synchronisieren, dann im Repo-Root `ln -s ../../_private/EnergyPriceGermany private`.
 
-### Credentials-Struktur (`credentials.json`)
+### Credentials-Struktur (`private/credentials.json`)
 
 ```json
 {
   "android": {
     "keystore": {
-      "keystorePath": "@devsven__Energy_Price_Germany.jks",
+      "keystorePath": "private/@devsven__Energy_Price_Germany.jks",
       "keystorePassword": "***",
       "keyAlias": "***",
       "keyPassword": "***"
@@ -47,13 +48,13 @@ npm run android:prebuild
 
 ```bash
 cd android && ./gradlew bundleRelease --no-daemon --console=plain \
-  -PMYAPP_UPLOAD_STORE_FILE=../@devsven__Energy_Price_Germany.jks \
+  -PMYAPP_UPLOAD_STORE_FILE=../private/@devsven__Energy_Price_Germany.jks \
   -PMYAPP_UPLOAD_STORE_PASSWORD=<keystorePassword> \
   -PMYAPP_UPLOAD_KEY_ALIAS=<keyAlias> \
   -PMYAPP_UPLOAD_KEY_PASSWORD=<keyPassword>
 ```
 
-Werte aus `credentials.json` entnehmen.
+Werte aus `private/credentials.json` entnehmen.
 
 **Ausgabe:**
 
@@ -75,7 +76,7 @@ Bricht ab, wenn das Bundle nur mit D8 gebaut wurde (`BUNDLE-METADATA/com.android
 
 | Property | Wert |
 |----------|------|
-| Datei | `@devsven__Energy_Price_Germany.jks` |
+| Datei | `private/@devsven__Energy_Price_Germany.jks` |
 | SHA1 | `[REDACTED-SHA1]` |
 | SHA256 | `[REDACTED-SHA256]` |
 
@@ -160,7 +161,7 @@ cd android && ./gradlew clean
 ```
 
 ### Keystore nicht gefunden
-Sicherstellen dass `@devsven__Energy_Price_Germany.jks` im Projekt-Root liegt (nicht im `android/`-Verzeichnis).
+Sicherstellen dass der Symlink `private/` existiert und `private/@devsven__Energy_Price_Germany.jks` auflöst (`ls -L private/`).
 
 ---
 
